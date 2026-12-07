@@ -2583,7 +2583,6 @@ document.getElementById("removeFilteredEncyclopedia").onclick = () => {
 };
 document.getElementById("randomItem").onclick=()=>{if(state.items.length)openItem(state.items[Math.floor(Math.random()*state.items.length)])};
 document.getElementById("clearOwned").onclick=()=>{if(confirm("Clear your closet for the selected server only?")){state.owned.clear();saveOwned();renderItems();renderCloset()}};
-// Saving a backup that works on phones too: share sheet on mobile, a proper download elsewhere, and a copy-to-clipboard fallback.
 function backupToast(text) {
   let t = document.getElementById("backupToast");
   if (!t) { t = document.createElement("div"); t.id = "backupToast"; document.body.appendChild(t); }
@@ -2595,7 +2594,7 @@ function backupToast(text) {
     catch (e) { prompt("Copy this backup text and keep it somewhere safe:", text); }
   };
 }
-async function saveBackupFile(text) {   // returns false only if the person closed the share sheet
+async function saveBackupFile(text) { 
   const name = "love-nikki-owned.json", blob = new Blob([text], { type: "application/json" });
   try {
     const file = new File([blob], name, { type: "application/json" });
@@ -2605,7 +2604,7 @@ async function saveBackupFile(text) {   // returns false only if the person clos
   } catch (e) { if (e && e.name === "AbortError") return false; }
   const url = URL.createObjectURL(blob), a = document.createElement("a");
   a.href = url; a.download = name; a.style.display = "none"; document.body.appendChild(a); a.click();
-  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 4000);   // revoking straight away can cancel the download on Safari/Firefox
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 4000);
   backupToast(text); return true;
 }
 document.getElementById("exportBtn").onclick = async () => {
@@ -2638,7 +2637,7 @@ document.getElementById("exportBtn").onclick = async () => {
   const backup = {version:2, servers:servers, server:ownedServerId, owned:uniqueIds};
   if (await saveBackupFile(JSON.stringify(backup, null, 2))) markBackupDone();
 };
-document.getElementById("pasteBtn").onclick = () => {   // restore from copied backup text
+document.getElementById("pasteBtn").onclick = () => {
   const t = prompt("Paste your backup text here:"); if (!t) return;
   document.getElementById("fileInput").onchange({ target: { files: [new File([t], "pasted.json")] } });
 };
