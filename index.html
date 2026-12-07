@@ -3777,9 +3777,13 @@ async function loadSuitGallery() {
       if (!id || imageById.has(id)) return;
 
       imageById.set(id, {
-        filenameCode: val(row, "filename", "file", "full suit image", "image filename"),
-        category: val(row, "category", "nation", "genre"),
-        obtain: val(row, "obtain", "how to obtain", "obtain method", "source"),
+        filenameCode: val(
+          row,
+          "filename",
+          "file",
+          "full suit image",
+          "image filename"
+        ),
       });
     });
 
@@ -3799,8 +3803,7 @@ async function loadSuitGallery() {
   achievement: source.achievement || {},
   thumbnailCode: suitId,
   filenameCode: imageInfo.filenameCode || "",
-  category: String(imageInfo.category || source.achievement?.genre || "").trim(),
-  obtain: String(imageInfo.obtain || "").trim()
+  category: String(source.achievement?.genre ?? "")
 };
       });
 
@@ -3809,7 +3812,6 @@ async function loadSuitGallery() {
     state.suitGallery.server = serverId;
     state.suitGallery.loaded = true;
 
-    populateSuitGalleryFilters();
     renderSuitGallery();
   } catch (e) {
     if (requestToken !== loadSuitGallery.requestToken) return;
@@ -3828,19 +3830,6 @@ async function loadSuitGallery() {
   }
 }
 
-function populateSuitGalleryFilters() {
-  const categorySelect = document.getElementById('suitGalleryCategory');
-  const obtainSelect = document.getElementById('suitGalleryObtain');
-  if (!categorySelect || !obtainSelect) return;
-  const previousCategory = categorySelect.value;
-  const previousObtain = obtainSelect.value;
-  const obtains = [...new Set(state.suitGallery.suits.map(s => String(s.obtain || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-
-  obtainSelect.innerHTML = '<option value="">All obtain methods</option>' + obtains.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
-  categorySelect.value = previousCategory;
-  if (obtains.includes(previousObtain)) obtainSelect.value = previousObtain;
-}
-
 function filterSuitGallery() {
   applySuitGalleryFilters(false);
 }
@@ -3851,7 +3840,6 @@ function applySuitGalleryFilters(keepPage) {
     .trim();
 
   const category = document.getElementById('suitGalleryCategory').value;
-  const obtain = document.getElementById('suitGalleryObtain').value;
   const ownership = (document.getElementById('suitGalleryOwnership') || {}).value || '';
   const sort = (document.getElementById('suitGallerySort') || {}).value || '';
 
@@ -3864,22 +3852,22 @@ function applySuitGalleryFilters(keepPage) {
   };
 
   let list = state.suitGallery.suits.filter(s => {
-    const searchText = [s.name, s.category, s.obtain].join(' ').toLowerCase();
-    const matchesSearch = !q || searchText.includes(q);
-    const matchesCategory = !category || String(Number(String(s.category ?? '').trim())) === String(Number(category));
-    const matchesObtain = !obtain || String(s.obtain || '').trim() === obtain;
+    const matchesSearch =
+      !q || String(s.name || '').toLowerCase().includes(q);
+
+    const matchesCategory =
+      !category || String(s.category || '').trim() === category;
 
     let matchesOwnership = true;
     if (ownership) {
       const p = progOf(s);
       if (!p.total) matchesOwnership = false;
       else if (ownership === 'complete') matchesOwnership = p.owned === p.total;
-      else if (ownership === 'incomplete') matchesOwnership = p.owned < p.total;
       else if (ownership === 'progress') matchesOwnership = p.owned > 0 && p.owned < p.total;
       else if (ownership === 'none') matchesOwnership = p.owned === 0;
     }
 
-    return matchesSearch && matchesCategory && matchesObtain && matchesOwnership;
+    return matchesSearch && matchesCategory && matchesOwnership;
   });
 
   if (sort === 'closest') {
@@ -3891,10 +3879,8 @@ function applySuitGalleryFilters(keepPage) {
         if ((pa.owned === 0) !== (pb.owned === 0)) return pa.owned === 0 ? 1 : -1;
         return ma - mb || pb.owned - pa.owned;
       });
-  } else if (sort === 'progress') {
-    list = list.slice().sort((a, b) => progOf(b).pct - progOf(a).pct || progOf(b).owned - progOf(a).owned);
-  } else if (sort === 'name') {
-    list = list.slice().sort((a, b) => String(a.name).localeCompare(String(b.name)));
+  } else if (sort === 'mostowned') {
+    list = list.slice().sort((a, b) => progOf(b).owned - progOf(a).owned);
   }
 
   state.suitGallery.filtered = list;
