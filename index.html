@@ -1,0 +1,4436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4a7c6">
+<title>Love Nikki • Stylist Encyclopedia</title>
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/V1si0n-LNpr3D1cf0r/stylist-encyclopedia/main/11thpfp.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#fff8fb;--bg2:#f9edf4;--panel:rgba(255,255,255,.86);--panel2:#fff;
+  --ink:#493d45;--muted:#887681;--accent:#df77a6;--accent2:#a77bd6;
+  --line:#efd8e3;--shadow:0 14px 40px rgba(129,76,104,.12);
+  --radius:20px;--sidebar:250px;
+}
+
+.nation-apple {
+  --bg: #f6faf2;
+  --bg2: #eaf2e1;
+  --panel: rgba(255, 255, 255, 0.95);
+  --panel2: #ffffff;
+  --ink: #2b3b1f;
+  --muted: #5e734d;
+  --accent: #9cb581;
+  --accent2: #728c57;
+  --line: #deebd1;
+  --shadow: 0 14px 40px rgba(156, 181, 129, 0.12);
+}
+
+.nation-lilith {
+  --bg: #fff5f7;
+  --bg2: #ffe1e7;
+  --panel: rgba(255, 255, 255, 0.95);
+  --panel2: #ffffff;
+  --ink: #541d2a;
+  --muted: #944e5e;
+  --accent: #f38da3;
+  --accent2: #cc546f;
+  --line: #ffd0da;
+  --shadow: 0 14px 40px rgba(243, 141, 163, 0.12);
+}
+
+.nation-cloud {
+  --bg: #f4f8fa;
+  --bg2: #e3edf2;
+  --panel: rgba(255, 255, 255, 0.95);
+  --panel2: #ffffff;
+  --ink: #1f3240;
+  --muted: #4e6578;
+  --accent: #92b8d4;
+  --accent2: #648dab;
+  --line: #dae6ed;
+  --shadow: 0 14px 40px rgba(146, 184, 212, 0.12);
+}
+
+.nation-pigeon {
+  --bg: #fcf6f6;
+  --bg2: #f5e4e6;
+  --panel: rgba(255, 255, 255, 0.95);
+  --panel2: #ffffff;
+  --ink: #471d22;
+  --muted: #824f55;
+  --accent: #c46874;
+  --accent2: #9e434f;
+  --line: #edd2d5;
+  --shadow: 0 14px 40px rgba(196, 104, 116, 0.12);
+}
+
+.nation-north {
+  --bg: #f5f7f2;
+  --bg2: #e7ebd9;
+  --panel: rgba(255, 255, 255, 0.95);
+  --panel2: #ffffff;
+  --ink: #2a3321;
+  --muted: #57634a;
+  --accent: #8c9c7c;
+  --accent2: #657555;
+  --line: #dae0ce;
+  --shadow: 0 14px 40px rgba(140, 156, 124, 0.12);
+}
+
+
+.nation-wasteland {
+  --bg: #fffbf5;
+  --bg2: #fdf0e1;
+  --panel: rgba(255, 255, 255, 0.95);
+  --panel2: #ffffff;
+  --ink: #54351a;
+  --muted: #916843;
+  --accent: #e59e66;
+  --accent2: #c4793b;
+  --line: #f7dec4;
+  --shadow: 0 14px 40px rgba(229, 158, 102, 0.12);
+}
+
+.nation-ruin {
+  --bg: #f1f6fa;
+  --bg2: #dde8f0;
+  --panel: rgba(255, 255, 255, 0.95);
+  --panel2: #ffffff;
+  --ink: #182e40;
+  --muted: #426078;
+  --accent: #5e91bd;
+  --accent2: #3a6b94;
+  --line: #cfdee8;
+  --shadow: 0 14px 40px rgba(94, 145, 189, 0.12);
+}
+
+#nationThemeSelect {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+
+  background-image: url("data:image/svg+xml;UTF-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23887681' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px;
+  padding-right: 36px;
+}
+
+body.dark #nationThemeSelect {
+  background-image: url("data:image/svg+xml;UTF-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b9a6b2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+}
+
+body.dark .theme-box {
+  background: linear-gradient(
+    135deg,
+    rgba(30, 25, 35, 0.9),
+    rgba(40, 30, 50, 0.9)
+  );
+  border: 1px solid var(--line);
+  color: #f0e7ed;
+}
+
+body.dark .theme-label {
+  color: #dcb8e8;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+body.dark .theme-text {
+  color: #f5ebf7;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+body.dark .theme-sparkle {
+  color: #f0d7f5;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:Nunito,system-ui,sans-serif;background:
+ radial-gradient(circle at 8% 0%,#fff 0 18%,transparent 38%),
+ linear-gradient(135deg,var(--bg),var(--bg2));min-height:100vh}
+button,input,select{font:inherit}
+button{border:0;cursor:pointer}
+a{color:inherit}
+.app{display:flex;min-height:100vh}
+.sidebar {
+  position: fixed;
+  inset: auto 0 0 0;
+  width: 100%;
+  height: 75px;
+  padding: 10px 14px;
+  background: rgba(255, 250, 253, .92);
+  backdrop-filter: blur(18px);
+  border-top: 1px solid var(--line);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.brand{ display: none;}
+
+.nav {
+  display: flex;
+  flex-direction: row;
+  gap: 7px;
+  width: 100%;
+}
+
+.nav button {
+  padding: 12px 13px;
+  text-align: center;
+  background: transparent;
+  color: var(--ink);
+  border-radius: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.side-note{ display: none;}
+.main {
+  margin-left: 0;
+  margin-bottom: 75px;
+  width: 100%;
+  padding: 24px;
+  min-width: 0;
+}
+.topbar{display:flex;align-items:center;gap:12px;position:sticky;top:12px;z-index:20;margin-bottom:18px}
+.menu-btn{display:none}.top-search{flex:1;position:relative}.top-search input{width:100%;padding:14px 18px 14px 44px;border:1px solid var(--line);border-radius:999px;background:var(--panel);outline:none;box-shadow:var(--shadow)}
+.top-search span{position:absolute;left:17px;top:11px;font-size:20px}.icon-btn{width:46px;height:46px;border-radius:50%;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);font-size:19px}
+.view{display:none}.view.active{display:block}
+.hero{padding:30px 8px 18px}.eyebrow{color:var(--accent);font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.hero h2{font-family:"DM Serif Display",serif;font-size:46px;line-height:1;margin:8px 0 12px;color:#6f5261}
+.hero p{color:var(--muted);max-width:720px;line-height:1.7;margin:0}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{padding:11px 16px;border-radius:13px;background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:800}
+.btn.primary{background:linear-gradient(135deg,#df77a6,#ad82d8);color:#fff;border-color:transparent}.btn.danger{color:#bd526d}.btn.small{padding:8px 11px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 22px}
+.stat{padding:17px;border:1px solid var(--line);background:var(--panel);border-radius:18px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:23px;color:#b45c89}.stat span{font-size:12px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:18px}
+.panel-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panel-title h3{margin:0;font-family:"DM Serif Display",serif;font-size:25px;color:#735565}.panel-title p{margin:0;color:var(--muted);font-size:12px}
+.filters{display:grid;grid-template-columns:2fr repeat(5,1fr);gap:9px}
+.filters input, .filters select, .field, .filter-field select {
+  width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;
+  background:#fff;color:var(--ink);outline:none;font-size:13px;font-family:inherit;
+}
+.filters select, .filter-field select, select.field {
+  appearance:none;
+  background-image:url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23887681' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat:no-repeat;background-position:right 12px center;background-size:14px;
+}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chip{padding:8px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:800}.chip.active{background:#f2bfd4;color:#7d4260;border-color:#e7a7c3}
+.result-meta{display:flex;justify-content:space-between;align-items:center;margin:14px 2px;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 7px 22px rgba(122,73,101,.08);transition:.2s}
+.card.missing-data{border-color:#ffb3c6;background:#fffafb}
+.card:hover{transform:translateY(-3px);box-shadow:0 13px 30px rgba(122,73,101,.13)}
+.card.owned{border-color:#d98db1;box-shadow:0 0 0 2px rgba(217,141,177,.13)}
+.card-img{height:185px;background:linear-gradient(145deg,#fff8fb,#f8edf4);display:flex;align-items:center;justify-content:center;padding:10px;cursor:pointer}
+.card-img img{width:100%;height:100%;object-fit:contain}.noimg{font-size:42px;opacity:.3}
+.card-body {
+  padding: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  min-height: 112px;
+  box-sizing: border-box;
+}
+
+.card-name {
+  font-weight: 900;
+  color: #694c5b;
+  line-height: 1.25;
+  min-height: 32px;
+}
+.item-name-link{
+  color:#694c5b;text-decoration:none;cursor:pointer;font-weight:inherit
+}
+.item-name-link:hover{text-decoration:underline;color:var(--accent)}
+body.dark .item-name-link{color:#f0e7ed}
+
+.card-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.card-copy-name{position:absolute;left:9px;top:9px;width:34px;height:34px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.92);border:1px solid var(--line);color:#9b6b83;font-size:17px;line-height:1;z-index:3;cursor:pointer;box-shadow:0 2px 8px rgba(122,73,101,.08)}
+.card-copy-name:hover{background:#fff0f6;color:#b65f88}
+.card-copy-name.copied{background:#f2bfd4;color:#7d4260;border-color:#e7a7c3}
+
+.badges {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.badge {
+  font-size: 9px;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: #f8e4ed;
+  color: #8c5470;
+  font-weight: 900;
+}
+.heart{position:absolute;right:9px;top:9px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);border:1px solid var(--line);color:#d57ca2;font-size:17px;z-index:2}.heart.on{background:#d97ea6;color:#fff}
+.pagination{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;margin:14px 0 36px}
+.pagination[id$="Top"]{margin:0 0 14px}
+.pagination .pg-cur{background:var(--accent,#df77a6);color:#fff;opacity:1;cursor:default}
+.pagination .pg-gap{padding:0 2px;color:var(--muted)}
+.pagination .pg-jumpbox{display:inline-flex;gap:6px;margin-left:10px}
+.pagination .pg-jump{width:74px;padding:8px 9px;border-radius:10px;border:1px solid var(--line);font:inherit}.pagination button{min-width:40px;padding:9px 10px;border-radius:10px;background:#fff;border:1px solid var(--line)}.pagination button:disabled{opacity:.4;cursor:not-allowed}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px;display:block;width:100%}.table{width:100%;border-collapse:collapse;min-width:850px}.table th{background:#f7d9e6;color:#7d4c63;padding:11px;text-align:left;font-size:12px;position:sticky;top:0}.table td{padding:9px;border-top:1px solid #f3e3ea;font-size:12px}.table tr:hover td{background:#fff7fa}
+.view-toggle{display:flex;gap:6px}.view-toggle button.active{background:#df77a6;color:#fff}
+.progress{height:10px;background:#f1e2e9;border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#e184ad,#a886d7);width:0}
+.owned-toolbar{display:flex;gap:8px;flex-wrap:wrap}.owned-empty{text-align:center;padding:50px;color:var(--muted)}
+.detail{display:grid;grid-template-columns:260px 1fr;gap:22px}.detail-img{min-height:260px;border-radius:18px;background:#fff4f8;display:flex;align-items:center;justify-content:center;padding:12px}.detail-img img{max-width:100%;max-height:290px;object-fit:contain}.detail h2{font-family:"DM Serif Display",serif;font-size:34px;margin:0 0 6px;color:#6d5060}.item-title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.item-title-row h2{margin:0}.item-title-row .btn{flex-shrink:0}.detail p{color:var(--muted);line-height:1.65}.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}.info{padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:12px}.info b{display:block;color:#a65b80;margin-bottom:3px}.score-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}.score{padding:9px;border-radius:10px;background:#fff0f6;text-align:center}.score b{display:block;color:#b55e89}.score span{font-size:10px;color:var(--muted)}
+.overlay{position:fixed;inset:0;background:rgba(55,34,46,.48);backdrop-filter:blur(7px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}.overlay.open{display:flex}.modal{width:min(900px,100%);max-height:90vh;overflow:auto;background:#fffafc;border:1px solid var(--line);border-radius:24px;box-shadow:0 25px 80px rgba(60,30,50,.25);padding:20px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modal-head h3{margin:0;font-family:"DM Serif Display",serif;font-size:28px;color:#6f5261}.close{width:38px;height:38px;border-radius:50%;background:#f7e4ed;color:#8b526b;font-size:20px}
+.suit-list{display:grid;gap:10px}.suit{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}.suit-head{width:100%;display:flex;justify-content:space-between;padding:14px 16px;background:#fff7fa;color:#754f61;font-weight:900;text-align:left}.suit-body{display:none;padding:13px;border-top:1px solid var(--line)}.suit.open .suit-body{display:flex;gap:12px;overflow:auto}.suit-piece{min-width:125px;text-align:center}.suit-piece img{width:115px;height:115px;object-fit:contain;background:#fff4f8;border-radius:12px}.suit-piece span{display:block;font-size:11px;margin-top:5px}
+.theme-layout{display:grid;grid-template-columns:280px 1fr;gap:18px}.mode-list{display:grid;gap:7px}.mode-list button{text-align:left;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#6d5260;font-weight:800}.mode-list button.active{background:#f1c1d6;border-color:#e5a8c1}.theme-box{min-height:300px;border-radius:24px;padding:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:
+ radial-gradient(circle at 20% 15%,rgba(255,255,255,.95),transparent 30%),linear-gradient(135deg,#fff0f7,#f0e9ff);border:1px solid var(--line)}
+.theme-label{font-size:11px;letter-spacing:.18em;color:#a35d80;font-weight:900}.theme-text{font-family:"DM Serif Display",serif;font-size:38px;color:#6d5060;white-space:pre-line;margin:25px 0}.theme-sparkle{font-size:40px}
+.stage-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.stage-card{padding:15px;background:#fff;border:1px solid var(--line);border-radius:16px}.stage-card b{color:#765466}.stage-card small{display:block;color:var(--muted);margin-top:5px}.drop{display:inline-flex;align-items:center;gap:5px;margin:3px 3px 0 0;padding:4px 7px;border-radius:999px;background:#f9e8ef;font-size:9px}.drop img{width:22px;height:22px;object-fit:contain}
+.crafting-list{display:grid;gap:10px}.craft{padding:14px;background:#fff;border:1px solid var(--line);border-radius:15px;display:flex;align-items:center;justify-content:space-between;gap:12px}.craft h4{margin:0;color:#765365}.craft p{margin:4px 0 0;color:var(--muted);font-size:11px}
+.loading{padding:50px;text-align:center;color:var(--muted)}.notice{padding:12px 14px;border-radius:13px;background:#fff5da;border:1px solid #f0ddb1;color:#80651f;font-size:12px}
+.footer{text-align:center;color:#9a808c;font-size:11px;padding:25px}
+
+.support-panel{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(190px,240px);
+  align-items:center;
+  gap:22px;
+  overflow:hidden;
+  position:relative;
+  background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.9),transparent 38%),linear-gradient(135deg,#fff1f7,#f4edff);
+  border-color:#edc5d9;
+}
+.support-kicker{color:#b65d8a;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.support-heading{font-family:"DM Serif Display",serif;font-size:clamp(25px,3vw,34px);line-height:1.15;color:#754d65;margin:6px 0 10px}
+.support-description{margin:0;color:#755f6b;line-height:1.7;font-size:13px;max-width:760px}
+.support-goals{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.support-chip{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid #efd0df;border-radius:999px;background:rgba(255,255,255,.76);color:#86536e;font-size:11px;font-weight:800}
+.support-note{margin:13px 0 0;color:#8b7180;font-size:11px;line-height:1.6}
+.support-actions{min-width:0;text-align:center;padding:18px 14px;background:rgba(255,255,255,.62);border:1px solid rgba(237,197,217,.8);border-radius:18px}
+.support-flower{font-size:32px;line-height:1;color:#d779a4;margin-bottom:12px}
+.support-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 14px;border-radius:13px;text-decoration:none;font-weight:900;font-size:13px;color:#fff;background:linear-gradient(135deg,#df77a6,#ad82d8);box-shadow:0 6px 16px rgba(173,130,216,.2);transition:transform .15s,filter .15s}
+.support-btn:hover{transform:translateY(-2px);filter:brightness(1.03)}
+.support-btn.is-disabled{background:#eadce5;color:#8d7583;box-shadow:none;cursor:default;transform:none;filter:none}
+.support-status{display:block;margin-top:9px;color:#8a7280;font-size:10px;line-height:1.5}
+.footer-support-link{display:inline-block;margin-bottom:8px;color:#a85680;font-weight:900;text-decoration:none;font-size:12px}
+.footer-support-link:hover{text-decoration:underline}
+
+.community-panel{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(190px,240px);
+  align-items:center;
+  gap:22px;
+  overflow:hidden;
+  position:relative;
+  background:radial-gradient(circle at 0% 100%,rgba(255,255,255,.9),transparent 38%),linear-gradient(135deg,#f0f6ff,#f7efff 58%,#fff1f7);
+  border-color:#d9d4f2;
+}
+.community-kicker{color:#7d70b6;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.community-heading{font-family:"DM Serif Display",serif;font-size:clamp(25px,3vw,34px);line-height:1.15;color:#63547e;margin:6px 0 10px}
+.community-description{margin:0;color:#655a73;line-height:1.7;font-size:13px;max-width:760px}
+.community-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.community-tag{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid #dcd4f2;border-radius:999px;background:rgba(255,255,255,.78);color:#67578d;font-size:11px;font-weight:800}
+.community-note{margin:13px 0 0;color:#7c718c;font-size:11px;line-height:1.6}
+.community-actions{min-width:0;text-align:center;padding:18px 14px;background:rgba(255,255,255,.68);border:1px solid rgba(213,204,239,.9);border-radius:18px}
+.community-icon{font-size:34px;line-height:1;margin-bottom:12px;color:#8b7bc5}
+.community-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 14px;border-radius:13px;text-decoration:none;font-weight:900;font-size:13px;color:#fff;background:linear-gradient(135deg,#8e81ca,#b080cd);box-shadow:0 6px 16px rgba(142,129,202,.22);transition:transform .15s,filter .15s}
+.community-btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.community-status{display:block;margin-top:9px;color:#7c718c;font-size:10px;line-height:1.5}
+.footer-community-link{display:inline-block;margin:0 0 8px;color:#7767ad;font-weight:900;text-decoration:none;font-size:12px}
+.footer-community-link:hover{text-decoration:underline}
+body.dark .community-panel{background:radial-gradient(circle at 0% 100%,rgba(67,55,92,.65),transparent 38%),linear-gradient(135deg,#222238,#30243a);border-color:var(--line)}
+body.dark .community-heading,body.dark .community-description,body.dark .community-note,body.dark .community-status{color:var(--ink)}
+body.dark .community-kicker{color:#c4b8f2}
+body.dark .community-tag,body.dark .community-actions{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--ink)}
+@media(max-width:760px){.community-panel{grid-template-columns:1fr;gap:15px}.community-actions{padding:15px}.community-btn{max-width:360px;margin:0 auto}}
+body.dark .support-panel{background:radial-gradient(circle at 100% 0%,rgba(87,58,82,.6),transparent 38%),linear-gradient(135deg,#30202d,#292238);border-color:var(--line)}
+body.dark .support-heading,body.dark .support-description,body.dark .support-note,body.dark .support-status{color:var(--ink)}
+body.dark .support-kicker{color:#e7a2c4}
+body.dark .support-chip,body.dark .support-actions{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--ink)}
+body.dark .support-btn.is-disabled{background:#463443;color:#d2bfcc}
+@media(max-width:760px){.support-panel{grid-template-columns:1fr;gap:15px}.support-actions{padding:15px}.support-btn{max-width:360px;margin:0 auto}}
+
+.promo-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  align-items:stretch;
+  margin-bottom:18px;
+}
+.promo-grid > .panel{
+  min-width:0;
+  margin-bottom:0;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:15px;
+}
+.promo-grid .community-content,
+.promo-grid .support-content{min-width:0}
+.promo-grid .community-actions,
+.promo-grid .support-actions{
+  margin-top:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:13px;
+}
+.promo-grid .community-icon,
+.promo-grid .support-flower{font-size:25px;margin:0;line-height:1.1}
+.promo-grid .community-note,
+.promo-grid .support-note{margin-bottom:0}
+.promo-grid .community-btn,
+.promo-grid .support-btn{max-width:360px;width:100%;margin:0 auto}
+.footer-promo-links{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.footer-promo-links .footer-community-link,
+.footer-promo-links .footer-support-link{margin:0}
+.footer-promo-separator{color:var(--muted);opacity:.8}
+@media(max-width:850px){.promo-grid{grid-template-columns:1fr;gap:14px}}
+.advanced-filters{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:9px}.advanced-filters summary{grid-column:1/-1;cursor:pointer;color:#9a5a79;font-weight:900;padding:8px 2px}.save-meter{display:flex;align-items:center;gap:10px;margin:0 0 14px}.save-meter .progress{flex:1}.save-percent{font-weight:900;color:#ad5c83;min-width:48px;text-align:right}.stage-detail{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}.recommend-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}.recommend-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px;cursor:pointer}.recommend-card img{width:100%;height:115px;object-fit:contain;background:#fff5f9;border-radius:10px}.recommend-card b{display:block;font-size:11px;margin-top:5px}.recommend-card small{color:var(--muted);font-size:9px}.material-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin-top:12px}.material-card{padding:10px;background:#fff;border:1px solid var(--line);border-radius:13px;text-align:center}.material-card img{width:80px;height:80px;object-fit:contain;background:#fff5f9;border-radius:10px}.material-card b{display:block;font-size:11px;margin-top:4px}.material-card small{color:var(--muted)}.breakdown-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.suit-piece{cursor:pointer}.suit-piece img{transition:.15s}.suit-piece:hover img{transform:scale(1.04)}.gallery-modal{position:relative;display:flex;align-items:center;justify-content:center;min-height:55vh}.gallery-modal img{max-width:82%;max-height:65vh;object-fit:contain}.gallery-arrow{position:absolute;width:44px;height:44px;border-radius:50%;background:#f5dce7;color:#814f67;font-size:25px}.gallery-arrow.left{left:5px}.gallery-arrow.right{right:5px}.check-row{display:flex;gap:7px;align-items:center;margin-top:8px;font-size:12px}.check-row input{accent-color:#d979a5}
+@media(max-width:760px) {
+  .sidebar { 
+    
+    border-right: none;
+  }
+  .main { 
+    margin: 0; 
+    margin-bottom: 75px; 
+    width: 100%; 
+    padding: 12px; 
+  }
+  .menu-btn { 
+    display: none; 
+  }
+  .topbar { 
+    top: 6px; 
+  }
+  .filters { grid-template-columns: 1fr 1fr; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .card-img { height: 145px; }
+  .card-body { padding: 9px; }
+  .stats { gap: 8px; }
+  .theme-text { font-size: 30px; }
+}
+@media(max-width:1000px){:root{--sidebar:225px}.filters{grid-template-columns:1fr 1fr 1fr}.filters input{grid-column:1/-1}.stats{grid-template-columns:repeat(2,1fr)}.detail{grid-template-columns:1fr}.theme-layout{grid-template-columns:1fr}}
+@media(max-width:480px){.filters{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:18px}.panel{padding:12px}.stat{padding:12px}.stat b{font-size:18px}}
+
+body.dark {
+  --bg: #17121a;
+  --bg2: #211823;
+  --panel: rgba(38, 28, 39, 0.9);
+  --panel2: #2a202c;
+  --ink: #f0e7ed;
+  --muted: #b9a6b2;
+  --line: #4b3846;
+  background: radial-gradient(circle at 8% 0%, #2c202a 0 18%, transparent 38%), linear-gradient(135deg, var(--bg), var(--bg2));
+}
+
+body.dark .sidebar,
+body.dark .card,
+body.dark .table td,
+body.dark .table th,
+body.dark .modal,
+body.dark .craft,
+body.dark .stage-card,
+body.dark .suit,
+body.dark .info,
+body.dark .detail-img,
+body.dark .field,
+body.dark .mode-list button,
+body.dark .btn,
+body.dark .advanced-checks .check-row,
+body.dark .material-card,
+body.dark .recommend-card,
+body.dark .music-card,
+body.dark .chip,
+body.dark .score {
+  background: var(--panel2) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+
+body.dark input,
+body.dark select,
+body.dark .filters input,
+body.dark .filters select,
+body.dark .filter-field select,
+body.dark select.field {
+  background-color: #2b222d !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+
+body.dark .hero h2,
+body.dark .panel-title h3,
+body.dark .modal-head h3,
+body.dark .detail h2,
+body.dark .stat b,
+body.dark .theme-text {
+  color: #f0e7ed !important;
+}
+
+body.dark .table tr:hover td,
+body.dark .suit-head,
+body.dark .card-img,
+body.dark .suit-piece img {
+  background: #231925 !important;
+}
+
+body.dark select {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b9a6b2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") !important;
+}
+
+body.dark .stage-card {
+  background: var(--panel2);
+  color: #f0e7ed;
+  border: 1px solid var(--line);
+}
+
+body.dark .stage-card b {
+  color: #f5ebf7;
+}
+
+body.dark .stage-card small {
+  color: #cbb8c7;
+}
+
+body.dark .drop {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f0e7ed;
+  border: 1px solid var(--line);
+}
+
+body.dark .drop img {
+  filter: brightness(1.15) contrast(1.05);
+}
+
+.advanced-filters{margin-top:10px}
+.advanced-filters>summary{padding:7px 4px;color:#8f5576;font-weight:800}
+.advanced-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px 4px 2px}
+.filter-field{display:flex;flex-direction:column;gap:5px}
+.filter-field>span{font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#9b6582}
+.advanced-checks{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;padding-top:2px}
+.advanced-checks .check-row{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:800}
+.advanced-checks input{margin:0}
+.wardrobe-table{min-width:2050px}
+.wardrobe-table th{position:sticky;top:0;z-index:2;white-space:nowrap}
+.wardrobe-table td,.wardrobe-table th{padding:9px 10px;white-space:nowrap}
+.wardrobe-table .name-cell{position:sticky;left:42px;z-index:1;background:rgba(255,255,255,.96);min-width:180px}
+.wardrobe-table th:first-child,.wardrobe-table td:first-child{position:sticky;left:0;z-index:3;background:var(--panel)}
+.wardrobe-table .suit-cell{max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.table-img{width:52px;height:52px;object-fit:contain;display:block}
+.color-value{display:inline-flex;align-items:center;gap:6px}
+.color-swatch{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.12)}
+@media(max-width:760px){.advanced-grid{grid-template-columns:1fr}.advanced-checks{grid-column:auto}}
+.suit-piece img{height:250px;width:164px;border-radius:8px;border:1px solid #ffd6e7;object-fit:contain;flex-shrink:0;background:var(--glass-bg);cursor:pointer;display:block}
+.suit-piece img[title]{background:rgba(255,220,235,.35)}
+.suit-piece span{display:block;max-width:164px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.drop{display:flex;align-items:center;gap:6px}.stage-drop-icon{width:42px;height:42px;object-fit:contain;background:#fff5f9;border-radius:8px;flex:none}
+
+.music-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.music-card {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(129, 76, 104, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.music-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(129, 76, 104, 0.15);
+}
+.music-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.music-disc {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f3b2cd, #d8b9ef);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(223, 119, 166, 0.3);
+}
+.music-meta {
+  flex: 1;
+  min-width: 0;
+}
+.music-meta b {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.music-meta small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.music-audio-player {
+  width: 100%;
+  height: 38px;
+  border-radius: 12px;
+  outline: none;
+  accent-color: var(--accent);
+}
+.music-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 4px;
+  border-top: 1px dashed var(--line);
+}
+
+#suitGalleryCategory,
+#suitGalleryObtain {
+  appearance: none;
+  background-image: url("data:image/svg+xml;UTF-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23887681' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px;
+}
+
+#suitGalleryCategory,
+#suitGalleryObtain {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.quick-start-card {
+  text-align: left;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  position: relative;
+}
+
+.quick-start-card:hover,
+.quick-start-card:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(129, 76, 104, 0.14);
+  outline: none;
+}
+
+.quick-start-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid transparent;
+  pointer-events: none;
+  transition: border-color 160ms ease;
+}
+
+.quick-start-card:hover::after {
+  border-color: var(--accent);
+}
+
+.item-characteristics {
+  margin-top: 16px;
+}
+
+.item-characteristics h4 {
+  margin: 0 0 8px;
+  color: var(--accent2);
+  font-size: 14px;
+}
+
+.characteristic-badge {
+  background: var(--panel2);
+  border: 1px solid var(--accent);
+  color: var(--ink);
+}
+
+.characteristic-empty {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.task-suit-list {
+  display: grid;
+  gap: 12px;
+}
+
+.task-suit-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel2);
+  box-shadow: var(--shadow);
+}
+
+.task-suit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  background: var(--panel2);
+  color: var(--ink);
+  font-weight: 900;
+  text-align: left;
+}
+
+.task-suit-header:hover {
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel2));
+}
+
+.task-suit-arrow {
+  color: var(--accent);
+  font-size: 18px;
+}
+
+.task-suit-body {
+  display: none;
+  padding: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.task-suit-card.open .task-suit-body {
+  display: block;
+}
+
+.task-suit-section {
+  margin-bottom: 18px;
+}
+
+.task-suit-section:last-child {
+  margin-bottom: 0;
+}
+
+.task-suit-section h4 {
+  margin: 0 0 10px;
+  color: var(--accent2);
+  font-size: 14px;
+}
+
+.task-suit-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.task-suit-item {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  text-align: center;
+}
+
+.task-suit-item img {
+  display: block;
+  width: 100%;
+  height: 130px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: var(--bg2);
+  cursor: pointer;
+}
+
+.task-suit-item-name {
+  display: block;
+  margin-top: 7px;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.task-suit-item-source {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.task-suit-empty {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.theme-mode-label {
+  display: block;
+  margin: 4px 0 6px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.theme-mode-select {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+#themeModeSelect {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding-right: 36px;
+}
+
+body.dark #themeModeSelect {
+  background-color: #2b222d !important;
+  color: var(--ink) !important;
+}
+
+.theme-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.theme-controls {
+  min-width: 0;
+}
+
+.theme-mode-select {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.theme-box {
+  min-height: 300px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 760px) {
+  .theme-layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .theme-box {
+    min-height: 250px;
+  }
+}
+
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.card-img img,
+.detail-img img,
+.suit-piece img,
+.task-suit-item img,
+.material-card img,
+.recommend-card img,
+.stage-card img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+:root{--sc-good:#2f7d5b;--sc-warn:#a8551c}
+body.dark{--sc-good:#6cc59a;--sc-warn:#f0a26a}
+.data-server{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.data-server .ds-label{font-size:12px;font-weight:900;color:var(--muted)}
+.data-server .js-server-btns{display:inline-flex;gap:6px;flex-wrap:wrap}
+.data-server .js-server-note{color:var(--muted);font-size:11px}
+
+.app-announcement {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 18px;
+  padding: 11px 15px;
+  background: var(--panel, #fff7fa);
+  border: 1px solid #edc9dc;
+  border-radius: 10px;
+}
+
+.app-announcement-icon {
+  font-size: 21px;
+}
+
+.app-announcement-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 3px;
+  min-width: 0;
+}
+
+.app-announcement-text b {
+  font-size: 12px;
+  color: #945879;
+}
+
+.app-announcement-text span {
+  font-size: 11px;
+  color: var(--muted, #887887);
+}
+
+.app-announcement-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.app-announcement-actions a {
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.app-announcement-download {
+  color: #b45f8b;
+}
+
+.app-announcement-discord {
+  color: var(--muted, #887887);
+}
+
+@media (max-width: 600px) {
+  .app-announcement {
+    gap: 8px;
+    padding: 10px;
+    flex-wrap: wrap;
+  }
+
+  .app-announcement-text {
+    flex-basis: calc(100% - 40px);
+  }
+
+  .app-announcement-actions {
+    width: 100%;
+    justify-content: flex-end;
+    padding-left: 29px;
+  }
+}
+
+.app-version {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 10px;
+  color: var(--muted, #887887);
+  opacity: 0.85;
+}
+
+#itemResults.grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(160px, 1fr)
+  );
+  align-items: start;
+  align-content: start;
+  grid-auto-rows: max-content;
+}
+#backupToast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:10000;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:min(520px,calc(100vw - 24px));padding:12px 14px;border-radius:14px;background:var(--panel,#fff);color:var(--ink,#333);border:1px solid var(--line,#e6d5dc);box-shadow:0 8px 28px rgba(0,0,0,.18);font-size:.85rem}
+#backupToast[hidden]{display:none}
+#backupReminder{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:min(560px,calc(100vw - 24px));padding:12px 14px;border-radius:14px;background:var(--panel,#fff);color:var(--ink,#333);border:1px solid var(--line,#e6d5dc);box-shadow:0 8px 28px rgba(0,0,0,.18);font-size:.85rem}
+#backupReminder[hidden]{display:none}
+#backupReminder b{font-weight:800}
+
+#modal .suit-gallery-preview{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:min(58vh,520px);min-height:250px;margin:0 auto;}
+#modal .suit-gallery-preview img{display:block;width:auto;max-width:calc(100% - 92px);height:auto;max-height:100%;object-fit:contain;margin:auto;}
+#modal .suit-gallery-preview .suit-gallery-arrow{top:50%;transform:translateY(-50%);}
+#modal .suit-gallery-preview .suit-gallery-arrow:hover{transform:translateY(-50%) scale(1.06);}
+#modal .suit-gallery-modal-caption{text-align:center;max-width:100%;overflow-wrap:anywhere;}
+#modal .suit-gallery-modal-caption .suit-title{font-family:'DM Serif Display',serif;font-size:1.15rem;margin-bottom:3px;}
+#modal .suit-gallery-detail-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:16px;padding:10px 14px 16px;min-height:0;}
+#modal .suit-gallery-detail-preview{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}
+#modal .suit-gallery-detail-preview .suit-gallery-preview{height:min(62vh,560px);min-height:260px;}
+#modal .suit-gallery-checklist{min-width:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--panel2);overflow:hidden;height:min(70vh,650px);max-height:min(70vh,650px);}
+#modal .suit-gallery-checklist-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-bottom:1px solid var(--line);flex-wrap:wrap;}
+#modal .suit-gallery-checklist-head h4{margin:0;font-size:16px;color:var(--ink);}
+#modal .suit-gallery-checklist-head small{color:var(--muted);font-size:12px;}
+#modal #suitGalleryVariantSelect{width:auto;max-width:100%;min-width:130px;padding:7px 9px;}
+#modal .suit-gallery-item-list{display:grid;gap:0;overflow:auto;min-height:0;flex:1 1 auto;}
+#modal .suit-gallery-item-row{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:9px;padding:9px 10px;border-bottom:1px solid var(--line);}
+#modal .suit-gallery-item-row:last-child{border-bottom:0;}
+#modal .suit-gallery-item-row img{width:46px;height:46px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:9px;}
+#modal .suit-gallery-item-meta{display:flex;flex-direction:column;gap:2px;min-width:0;}
+#modal .suit-gallery-item-meta b{font-size:13px;line-height:1.25;overflow-wrap:anywhere;}
+#modal .suit-gallery-item-meta small{font-size:11px;color:var(--muted);}
+#modal .suit-gallery-own-btn{border:1px solid var(--line);border-radius:999px;padding:6px 9px;background:var(--panel);color:var(--ink);font-size:11px;white-space:nowrap;cursor:pointer;}
+#modal .suit-gallery-own-btn.is-owned{background:#e6f3e8;border-color:#9ac7a2;color:#28623a;}
+#modal .suit-gallery-missing{font-size:10px;color:var(--muted);white-space:nowrap;}
+#modal .suit-gallery-counter{margin-top:5px;color:var(--muted);font-size:11px;}
+.suit-progress{margin-top:7px;}
+.suit-progress-bar{height:6px;border-radius:999px;background:color-mix(in srgb,var(--muted) 20%,transparent);overflow:hidden;}
+.suit-progress-bar>i{display:block;height:100%;background:var(--accent);border-radius:999px;}
+.suit-progress.complete .suit-progress-bar>i{background:#3f9a5c;}
+.suit-progress small{display:flex;justify-content:space-between;gap:6px;margin-top:4px;font-size:11px;font-weight:700;color:var(--muted);}
+@media(max-width:760px){
+  #modal .suit-gallery-detail-grid{grid-template-columns:minmax(0,1fr);gap:12px;padding:8px 10px 12px;}
+  #modal .suit-gallery-detail-preview .suit-gallery-preview{height:min(45vh,380px);min-height:190px;}
+  #modal .suit-gallery-checklist{height:44vh;max-height:44vh;}
+  #modal .suit-gallery-item-row{grid-template-columns:40px minmax(0,1fr) auto;padding:7px 8px;gap:7px;}
+  #modal .suit-gallery-item-row img{width:40px;height:40px;}
+}
+
+.community-panel,
+.support-panel {
+  display: none !important;
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">✦</div><h1>Stylist Encyclopedia</h1><p>Love Nikki Wardrobe Organizer</p></div>
+  <nav class="nav">
+    <button class="active" data-view="home">⌂ Overview</button>
+<button data-view="encyclopedia">✦ Wardrobe</button>
+    <button data-view="closet">♡ My Wardrobe</button>
+    <button data-view="suitgallery">⚝ Suit Gallery</button>
+    <button data-view="breakdown">◈ Suit Breakdowns</button>
+    <button data-view="tasksuits">✦ Task Suits</button>
+    <button data-view="themes">☾ Theme Generator</button>
+    <button data-view="music">♬ Music</button>
+  </nav>
+  <div class="side-note">
+    <b>Stylist Encyclopedia</b>
+    <br>A website with multiple functions and features.
+  </div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+     <select id="nationThemeSelect" class="field" style="width:auto;padding:8px 10px;">
+  <option value="">Default</option>
+  <option value="nation-apple">Apple</option>
+  <option value="nation-lilith">Lilith</option>
+  <option value="nation-cloud">Cloud</option>
+  <option value="nation-pigeon">Pigeon</option>
+  <option value="nation-north">North</option>
+  <option value="nation-wasteland">Wasteland</option>
+  <option value="nation-ruin">Ruin</option>
+</select>
+    <!--<button class="icon-btn" id="discordJumpBtn" title="Join the Discord community" aria-label="Join the Discord community">💬</button>
+    <button class="icon-btn" id="supportJumpBtn" title="Support Stylist Encyclopedia" aria-label="Support Stylist Encyclopedia">♡</button>
+    <button class="icon-btn" id="langBtn" title="Tiếng Việt" aria-label="Tiếng Việt" style="font-size:12px;font-weight:700">VI</button>-->
+    <button class="icon-btn" id="darkBtn" title="Dark mode">☾</button>
+    <button class="icon-btn" id="infoBtn" title="About">ⓘ</button>
+  </div>
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <div class="eyebrow">Love Nikki • Fan-made database</div>
+      <h2>Your wardrobe, organized.</h2>
+      <p>An encyclopedia combining a searchable item database, checklist of your owned items, stages, crafting, suit breakdowns and a theme generator in one interface.</p>
+</div>
+    <div class="stats">
+      <div class="stat"><b id="statItems">—</b><span>Wardrobe Items</span></div>
+      <div class="stat"><b id="statOwned">0</b><span>Owned Items</span></div>
+      <div class="stat"><b id="statSuits">—</b><span>Suit Breakdowns</span></div>
+    </div>
+    <div class="panel">
+  <div class="panel-title">
+    <div><h3>Quick start</h3></div>
+  </div>
+
+  <div class="stage-grid" id="quickStartGrid">
+    <button
+      class="stage-card quick-start-card"
+      type="button"
+      data-action="games"
+      aria-label="Open Games"
+    >
+      <b>Stylist Encyclopedia Games</b>
+      <small>Bored? Check out the my LN-themed fan-made games!</small>
+    </button>
+
+    <button
+      class="stage-card quick-start-card"
+      type="button"
+      data-action="encyclopedia"
+      aria-label="Open Wardrobe"
+    >
+      <b>Wardrobe</b>
+      <small>Search by name, ID, type, rarity, nation, colors and tags.</small>
+    </button>
+
+    <button
+      class="stage-card quick-start-card"
+      type="button"
+      data-action="closet"
+      aria-label="Open My Wardrobe"
+    >
+      <b>My Wardrobe</b>
+      <small>See owned pieces and import/export a small JSON wardrobe backup.</small>
+    </button>
+
+      <button
+      class="stage-card quick-start-card"
+      type="button"
+      data-action="suitgallery"
+      aria-label="View Suit Gallery"
+    >
+      <b>Suit Gallery</b>
+      <small>Explore the collection of all available suits.</small>
+    </button>
+
+    <button
+      class="stage-card quick-start-card"
+      type="button"
+      data-action="breakdown"
+      aria-label="Open Suit Breakdowns"
+    >
+      <b>Breakdown</b>
+      <small>See upcoming suits and showcase of its items one by one.</small>
+    </button>
+
+    <button
+      class="stage-card quick-start-card"
+      type="button"
+      data-action="tasksuits"
+      aria-label="Open Task Suits"
+      >
+      <b>Task Suits</b>
+      <small>Prefarm info for upcoming task suits.</small>
+    </button>
+
+    <button
+      class="stage-card quick-start-card"
+      type="button"
+      data-action="themes"
+      aria-label="Generate a Theme"
+    >
+      <b>Styling Theme Generator</b>
+      <small>Create custom themes based on your favorite items.</small>
+    </button>
+
+    <button
+      class="stage-card quick-start-card"
+      type="button"
+      data-action="music"
+      aria-label="Listen to Music"
+    >
+      <b>Music</b>
+      <small>Listen to the in-game OST.</small>
+    </button>
+  </div>
+</div>
+    <div class="promo-grid" id="communitySupportGrid">
+    <div class="panel community-panel" id="communityPanel">
+      <div class="community-content">
+        <div class="community-kicker">Come be part of the community!</div>
+        <h3 class="community-heading">Love Nikki is more fun together~</h3>
+        <p class="community-description">Want to talk about Love Nikki (events, upcoming stuff, etc.), ask questions about Stylist Encyclopedia, share suggestions, or report missing and incorrect information? Come join the Discord! It’s a place to connect with other players and help this little fan-made project grow. Whether you want to chat, share feedback, or simply look around, you’re welcome.</p>
+        <div class="community-tags" aria-label="What you can do in the community">
+          <span class="community-tag">Love Nikki discussion</span>
+          <span class="community-tag">Site feedback &amp; bug reports</span>
+          <span class="community-tag">Suggestions &amp; ideas</span>
+        </div>
+        <p class="community-note">You don’t need to donate or be an expert to join. Be kind to one another and follow the server rules so everyone can enjoy the community. 💗</p>
+      </div>
+      <div class="community-actions">
+        <div class="community-icon" aria-hidden="true">💬</div>
+        <a class="community-btn"
+   href="https://discord.gg/wkRsQyKN7"
+   target="_blank"
+   rel="noopener noreferrer">
+   💬 Join our Discord (English) ↗
+</a>
+
+<a class="community-btn"
+   href="https://m.me/j/wcomPY6XF2cVyXlx/?send_source=gc%3Acopy_invite_link_t"
+   target="_blank"
+   rel="noopener noreferrer"
+   style="margin-top:10px;">
+   💬 Tham gia Messenger (Tiếng Việt) ↗
+</a>
+        <small class="community-status">Free to join • Feedback is welcome • Lurkers are welcome too!</small>
+      </div>
+    </div>
+    <div class="panel support-panel" id="supportPanel">
+      <div class="support-content">
+        <div class="support-kicker">A little help goes a long way ♡</div>
+        <h3 class="support-heading">Support Stylist Encyclopedia</h3>
+        <p class="support-description">I'm a student in the Philippines, and my family is currently facing financial difficulties. I make and maintain this fan-made Love Nikki resource, and support would help me contribute toward my mother's medical expenses, repair the laptop I use to update this site, and save for a replacement phone. I've used my current phone since 2019, and it no longer charges reliably.</p>
+        <div class="support-goals" aria-label="What support helps with">
+          <span class="support-chip">Mother's medical expenses</span>
+          <span class="support-chip">Laptop repairs</span>
+          <span class="support-chip">Replacement phone</span>
+        </div>
+        <p class="support-note">Stylist Encyclopedia will remain free to use. There's no pressure to donate, sharing the site, reporting errors, and using its tools are helpful too. Thank you for being here! 💗</p>
+      </div>
+      <div class="support-actions">
+        <div class="support-flower" aria-hidden="true">✿</div>
+        <a class="support-btn is-disabled" id="supportPatreonLink" role="link" aria-disabled="true" tabindex="-1">Patreon page coming soon ♡</a>
+        <small class="support-status" id="supportStatus">The support link will appear here once the page is ready.</small>
+      </div>
+    </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><div><h3>Data Status</h3><p id="dataStatus">Loading...</p></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-encyclopedia">
+    <div class="hero"><div class="eyebrow">Wardrobe Database</div><h2>Encyclopedia</h2><p>See current items in the game.</p></div>
+    <div class="panel">
+      <div class="data-server"><span class="ds-label">Data from</span><span class="js-server-btns"></span><small class="js-server-note"></small></div>
+      <div class="save-meter"><div class="progress"><i id="encyclopediaSaveBar"></i></div><span class="save-percent" id="encyclopediaSavePercent">0%</span></div>
+      <div class="filters">
+        <input id="itemSearch" placeholder="Search name, description, suit…">
+        <select id="typeFilter"><option value="">All Types</option></select>
+        <select id="rarityFilter"><option value="">All Rarity</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+        <select id="categoryFilter"><option value="">All Category / Nation</option></select>
+        <select id="colorFilter"><option value="">All Colors</option></select>
+        <select id="tagFilter"><option value="">All Tags</option></select>
+      </div>
+      <details class="advanced-filters">
+        <summary>＋ Advanced filters</summary>
+        <div class="advanced-grid">
+          <label class="filter-field"><span>Other Color</span><select id="otherColorFilter"><option value="">All Other Colors</option></select></label>
+          <label class="filter-field"><span>Tertiary Color</span><select id="tertiaryColorFilter"><option value="">All Tertiary Colors</option></select></label>
+          <label class="filter-field"><span>Accessory Subtype</span><select id="accessorySubtypeFilter"><option value="">All Accessory Subtypes</option></select></label>
+          <label class="filter-field"><span>Tag 1</span><select id="tag1Filter"><option value="">All Tag 1</option></select></label>
+          <label class="filter-field"><span>Tag 2</span><select id="tag2Filter"><option value="">All Tag 2</option></select></label>
+          <div class="advanced-checks">
+            <label class="check-row"><input type="checkbox" id="poseFilter"> <span>Pose</span></label>
+            <label class="check-row"><input type="checkbox" id="animatedFilter"> <span>Animated</span></label>
+            <label class="check-row"><input type="checkbox" id="inSuitFilter"> <span>In a suit</span></label>
+          </div>
+        </div>
+      </details>
+      <div class="filter-row">
+        <button class="chip active" data-owned="all">📋 All</button><button class="chip" data-owned="owned">⭐ Owned</button><button class="chip" data-owned="unowned">＋ Unowned</button>
+        <button class="chip" id="clearFilters">Clear filters</button><span style="flex:1"></span>
+        <div class="view-toggle"><button class="chip active" id="cardsBtn">Cards</button><button class="chip" id="tableBtn">Table</button></div>
+      </div>
+      <div class="filter-row"><button class="btn small primary" id="saveFilteredEncyclopedia">💾 Save filtered</button><button class="btn small danger" id="removeFilteredEncyclopedia">🗑 Remove filtered</button><button class="btn small" id="randomItem">✦ Random item</button></div>
+    </div>
+    <div class="result-meta"><span id="itemCount">Loading…</span><span id="pageInfo"></span></div>
+    <div id="itemPaginationTop" class="pagination"></div>
+    <div id="itemResults" class="grid"><div class="loading">Loading items…</div></div>
+    <div id="itemPagination" class="pagination"></div>
+  </section>
+
+  <section class="view" id="view-closet">
+    <div class="hero"><div class="eyebrow">Personal wardrobe</div><h2>Owned Items</h2><p>See the items you own, keep the list locally in your browser, and export/import your wardrobe as a JSON file.</p><div class="data-server"><span class="ds-label">Data from</span><span class="js-server-btns"></span><small class="js-server-note"></small></div></div>
+
+    <details class="panel" style="margin-bottom: 15px; background: #fff5f9; border-color: #f5dce7;">
+      <summary style="font-weight: 900; color: #9a5a79; cursor: pointer; font-size: 13px;">How Wardrobe &amp; JSON files work</summary>
+      <div style="font-size: 13px; color: #665; margin-top: 10px; line-height: 1.5;">
+        <p><b>What is a JSON file?</b> It's a standard text-based format used to save and back up your wardrobe items.</p>
+        <p style="margin-top: 6px;"><b>How to get started:</b></p>
+        <ul style="margin-left: 20px; margin-top: 4px;">
+          <li><b>Option A:</b> You don't need any file to start! Browse the <b>Encyclopedia</b> and check off items you own. The site saves them automatically, and you can click <b>Export JSON</b> anytime to download your backup.</li>
+          <li><b>Option B (existing backup):</b> If you already have a compatible wardrobe backup, click <b>Import JSON</b> here to load it instantly.</li>
+        </ul>
+        <p style="margin-top: 8px;">Need assistance? Community advice and game guides can be found on Reddit (<a href="https://www.reddit.com/r/LoveNikki/" target="_blank" style="color: #ad5c83;">r/LoveNikki</a>) or community Discord servers.</p>
+      </div>
+    </details>
+
+    <div class="panel">
+      <div class="owned-toolbar">
+        <button class="btn" id="exportBtn">Export JSON</button>
+        <button class="btn" id="importBtn">Import JSON / clothes_date</button><button class="btn" id="pasteBtn">Paste backup</button><input type="file" id="fileInput" hidden>
+        <button class="btn" id="clearOwned">Clear Owned Items</button>
+      </div>
+      <div style="margin-top:14px"><div class="result-meta"><span>Collection progress</span><b id="ownedText">0 / 0</b></div><div class="progress"><i id="ownedBar"></i></div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">
+        <div><h3>Owned items</h3><p>Your saved collection items.</p></div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <select id="closetCategoryFilter" class="field" style="width: auto; padding: 6px 10px;">
+            <option value="">All Categories</option>
+            <option value="Hair">Hair</option>
+            <option value="Dress">Dress</option>
+            <option value="Coat">Coat</option>
+            <option value="Top">Top</option>
+            <option value="Bottom">Bottom</option>
+            <option value="Hosiery">Hosiery</option>
+            <option value="Shoes">Shoes</option>
+            <option value="Makeup">Makeup</option>
+            <option value="Accessory">Accessory</option>
+          </select>
+          <button class="btn small" data-go="encyclopedia">Go to wardrobe</button>
+        </div>
+      </div>
+      <div id="closetPaginationTop" class="pagination"></div>
+      <div id="closetResults" class="grid"></div>
+      <div id="closetPagination" class="pagination"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-stages">
+    <div class="hero"><div class="eyebrow">Journey reference</div><h2>Stage Guide</h2><p>Stage/chapter records from the game.</p></div>
+    <div class="panel"><div class="filters" style="grid-template-columns:2fr 1fr 1fr"><input id="stageSearch" placeholder="Search stage or name…"><select id="volumeFilter"><option value="">All Volumes</option></select><select id="chapterFilter"><option value="">All Chapters</option></select></div></div>
+    <div id="stageResults" class="stage-grid"><div class="loading">Loading stages…</div></div>
+    <div id="stagePagination" class="pagination"></div>
+  </section>
+
+  <section class="view" id="view-crafting">
+    <div class="hero"><div class="eyebrow">Recipes & Crafting</div><h2>Crafting</h2><p>Crafting data from the game.</p></div>
+    <div class="panel"><div class="filters" style="grid-template-columns:2fr 1fr"><input id="craftSearch" placeholder="Search craftable item…"><select id="obtainFilter"><option value="">All obtainment methods</option></select></div></div>
+    <div id="craftResults" class="crafting-list"><div class="loading">Loading crafting data…</div></div>
+    <div id="craftPagination" class="pagination"></div>
+  </section>
+  
+  <section class="view" id="view-tasksuits">
+  <div class="hero">
+    <div class="eyebrow">Upcoming content</div>
+    <h2>Task Suits</h2>
+    <p>View task suits and the suits or items needed to complete them.</p>
+    <details class="notice" style="margin-top: 12px; font-size: 13px; color: #665;">
+      <summary style="font-weight: 900; cursor: pointer;">Note!</summary>
+      <div style="margin-top: 8px; line-height: 1.5;">
+        All "Suits" needed for the task suits require all recolors.
+      </div>
+    </details>
+  </div>
+
+  <div class="panel">
+    <div class="filters" style="grid-template-columns: 2fr;">
+      <input
+        id="taskSuitSearch"
+        class="field"
+        type="search"
+        placeholder="Search task suits or requirements..."
+      >
+    </div>
+
+    <div id="taskSuitResults" class="task-suit-list">
+      <div class="loading">Loading task suits...</div>
+    </div>
+
+    <div id="taskSuitPagination" class="pagination"></div>
+  </div>
+</section>
+  
+  <section class="view" id="view-suitgallery">
+  <div class="hero">
+    <div class="eyebrow">Suit gallery</div>
+    <h2>Suit Gallery</h2>
+    <p>Browse all suits with thumbnails, categories, and full‑size images.</p>
+  </div>
+
+  <div class="panel">
+    <div class="breakdown-toolbar" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <input
+        class="field suit-gallery-search"
+        id="suitGallerySearch"
+        placeholder="Search suit name, category, obtain..."
+        style="flex:1;min-width:200px;"
+      >
+      <select class="field" id="suitGalleryCategory">
+        <option value="">All Categories</option>
+        <option value="7">Festivals</option>
+        <option value="8">Troupe</option>
+        <option value="9">Four Seasons</option>
+        <option value="10">Stars</option>
+        <option value="11">Apple</option>
+        <option value="12">Lilith</option>
+        <option value="13">Cloud</option>
+        <option value="14">Pigeon</option>
+        <option value="15">North</option>
+        <option value="16">Wasteland</option>
+        <option value="17">Ruin Island</option>
+        <option value="18">Happiness</option>
+        <option value="19">Story Suits</option>
+        <option value="20">Treasured Memories</option>
+        <option value="21">Wonder Museum</option>
+        <option value="22">Fossil Hall</option>
+        <option value="23">Star Hall</option>
+        <option value="24">Imperial Garden</option>
+        <option value="25">Wu Elegance</option>
+        <option value="26">Treasure</option>
+        <option value="27">Classic</option>
+        <option value="28">Luxury</option>
+        <option value="29">Fairy Tale</option>
+        <option value="30">Gallery</option>
+        <option value="31">Secret Hall</option>
+        <option value="32">Yue Charm</option>
+        <option value="33">Chronicles of Time</option>
+      </select>
+      <select class="field" id="suitGalleryObtain">
+        <option value="">All obtain methods</option>
+      </select>
+      <select class="field" id="suitGalleryOwnership" aria-label="Filter by ownership" onchange="filterSuitGallery()">
+        <option value="">All suits</option><option value="complete">Completed</option><option value="incomplete">Not completed</option><option value="progress">In progress</option><option value="none">Not started</option>
+      </select>
+      <select class="field" id="suitGallerySort" aria-label="Sort suits" onchange="filterSuitGallery()">
+        <option value="default">Default order</option><option value="closest">Closest to completion</option><option value="progress">Most completed</option><option value="name">Name (A–Z)</option>
+      </select>
+    </div>
+
+    <div class="result-meta"><span id="suitGalleryCounter"></span></div>
+    <div id="suitGalleryResults" class="grid">
+      <div class="loading">Loading suits...</div>
+    </div>
+
+    <div id="suitGalleryPagination" class="pagination"></div>
+  </div>
+</section>
+
+  <section class="view" id="view-breakdown">
+    <div class="hero"><div class="eyebrow">Suit gallery</div><h2>Suit Breakdowns</h2><p>Search suits and open pieces in a full gallery viewer.</p></div>
+    <div class="panel"><div class="breakdown-toolbar"><input class="field suit-search" id="suitSearch" placeholder="Search suit name…"><button class="btn small" id="expandAllSuits">Expand all</button><button class="btn small" id="collapseAllSuits">Collapse all</button></div></div>
+    <div id="suitResults" class="suit-list"><div class="loading">Loading breakdowns…</div></div>
+  </section>
+
+  <section class="view" id="view-themes">
+    <div class="hero"><div class="eyebrow">Creative tool</div><h2>Theme Generator</h2><p>Choose a generator mode and style!</p></div>
+    <div class="panel theme-layout">
+  <div class="theme-controls">
+    <div class="panel-title">
+      <div>
+        <h3>Mode</h3>
+        <p>Choose a theme category</p>
+      </div>
+    </div>
+
+    <label
+      for="themeModeSelect"
+      class="theme-mode-label"
+    >
+      Theme type
+    </label>
+
+    <select
+      id="themeModeSelect"
+      class="field theme-mode-select"
+    >
+      <option value="">Loading themes...</option>
+    </select>
+  </div>
+
+  <div class="theme-box">
+    <div class="theme-sparkle">✦</div>
+    <div class="theme-label">STYLING THEME</div>
+    <div class="theme-text" id="themeText">
+      Click Generate
+    </div>
+    <button
+      class="btn primary"
+      id="generateBtn"
+    >
+      Generate ✦
+    </button>
+  </div>
+</div>
+  </section>
+<section class="view" id="view-music">
+    <div class="hero"><div class="eyebrow">Music reference</div><h2>Music</h2><p>Hear the music tracks from the game.</p></div>
+    <div class="filters" style="margin-bottom:12px;">
+      <input id="musicSearch" placeholder="Search music...">
+      <select id="musicFilter"><option value="">All Music Types</option></select>
+    </div>
+    <div id="musicResults" class="stage-grid"><div class="loading">Loading music data…</div></div>
+    <div id="musicPagination" class="pagination"></div>
+  </section>
+
+<!--  <div class="footer">
+    <div class="footer-promo-links">
+      <a class="footer-community-link" href="#communityPanel" id="footerCommunityLink">💬 Join our Discord</a>
+      <span aria-hidden="true" class="footer-promo-separator">|</span>
+      <a class="footer-support-link" href="#supportPanel" id="footerSupportLink">♡ Support this project</a>
+    </div>
+  -->
+    <div class="footer">
+    Fan-made Love Nikki tool • Not affiliated with the game publisher
+    </div>
+  </div>
+</main>
+</div>
+
+<div class="overlay" id="modalOverlay"><div class="modal" id="modal"></div></div>
+
+<script>
+
+window.LN_SERVERS = (function () {
+  return [
+    {
+      id: 'ln',
+      label: 'LN',
+      name: { en: 'Global', vi: 'Love Nikki' }
+    },
+    {
+      id: 'vn',
+      label: 'VN',
+      name: { en: 'Vietnam Server', vi: 'Server Việt Nam' }
+    },
+    {
+      id: 'cn',
+      label: 'CN',
+      name: { en: 'Chinese Server', vi: 'Server Trung Quốc' }
+    },
+    {
+      id: 'jp',
+      label: 'JP',
+      name: { en: 'Japanese Server', vi: 'Server Nhật Bản' }
+    },
+    {
+      id: 'tw',
+      label: 'TW',
+      name: { en: 'Taiwan Server', vi: 'Server Đài Loan' }
+    }
+  ];
+})();
+</script>
+<script>
+const SUPPORT_PAGE_URL = "https://patreon.com/ManamiNaomi";
+
+const SUIT_GALLERY_DATA = {
+  sheet:
+    "https://docs.google.com/spreadsheets/d/e/2PACX-1vQfXbX-O6q1yIBOGr-Jd9yx6mvu5oRGekCKajNqlGROaLDFxC7RlOLkTvAUiYdPpMlDO65-v7jKpnNf/pub?gid=1089816438&single=true&output=csv",
+  suitImageBase:
+    "https://raw.githubusercontent.com/V1si0n-LNpr3D1cf0r/mn-dump-suits/main/",
+  thumbBase:
+    "https://raw.githubusercontent.com/V1si0n-LNpr3D1cf0r/mn-dump-st/main/"
+};
+
+const SUIT_GALLERY_DAT_URL = "./data/suit_gallery.dat";
+
+const DATA = {
+  items: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQfXbX-O6q1yIBOGr-Jd9yx6mvu5oRGekCKajNqlGROaLDFxC7RlOLkTvAUiYdPpMlDO65-v7jKpnNf/pub?output=csv",
+  crafting: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQfXbX-O6q1yIBOGr-Jd9yx6mvu5oRGekCKajNqlGROaLDFxC7RlOLkTvAUiYdPpMlDO65-v7jKpnNf/pub?gid=1432725843&single=true&output=csv",
+  chapters: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQfXbX-O6q1yIBOGr-Jd9yx6mvu5oRGekCKajNqlGROaLDFxC7RlOLkTvAUiYdPpMlDO65-v7jKpnNf/pub?gid=563709766&single=true&output=csv",
+  breakdowns: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQfXbX-O6q1yIBOGr-Jd9yx6mvu5oRGekCKajNqlGROaLDFxC7RlOLkTvAUiYdPpMlDO65-v7jKpnNf/pub?gid=333774526&single=true&output=csv",
+  themes: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQfXbX-O6q1yIBOGr-Jd9yx6mvu5oRGekCKajNqlGROaLDFxC7RlOLkTvAUiYdPpMlDO65-v7jKpnNf/pub?gid=1701381424&single=true&output=csv",
+  serverNames: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQfXbX-O6q1yIBOGr-Jd9yx6mvu5oRGekCKajNqlGROaLDFxC7RlOLkTvAUiYdPpMlDO65-v7jKpnNf/pub?gid=1044161109&single=true&output=csv",
+  music: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQfXbX-O6q1yIBOGr-Jd9yx6mvu5oRGekCKajNqlGROaLDFxC7RlOLkTvAUiYdPpMlDO65-v7jKpnNf/pub?gid=210977537&single=true&output=csv",
+  taskSuits:  "https://docs.google.com/spreadsheets/d/e/2PACX-1vQfXbX-O6q1yIBOGr-Jd9yx6mvu5oRGekCKajNqlGROaLDFxC7RlOLkTvAUiYdPpMlDO65-v7jKpnNf/pub?gid=1505720108&single=true&output=csv"
+};
+
+const PLACEHOLDER = "https://placehold.co/400x400/fff8fb/d57ca2?text=No+Image";
+
+function getBestId(item) {
+    if (!item) return "";
+    let id = val(item, "id", "internal_id");
+    if (!id || String(id).startsWith("item_")) {
+        const name = val(item, "name").toLowerCase();
+        const serverMatch = serverMap[name];
+        if (serverMatch && val(serverMatch, "id", "internal_id")) {
+            id = val(serverMatch, "id", "internal_id");
+        }
+    }
+    return id;
+}
+
+function getIconId(item) {
+    if (!item) return "";
+
+    const scorerId = val(item, "scorer_id", "internal_id");
+
+    if (scorerId) {
+        const itemType = val(item, "type", "subtype");
+        const generatedId = getLegacyImageId(scorerId, itemType);
+
+        if (generatedId) return generatedId;
+    }
+
+    const legacyId = val(item, "id");
+
+    if (legacyId && !String(legacyId).startsWith("item_")) {
+        return legacyId;
+    }
+
+    const name = val(item, "name").toLowerCase();
+    const serverMatch = serverMap[name];
+
+    return serverMatch
+        ? val(serverMatch, "internal_id", "id")
+        : "";
+}
+
+const NATION_THEME_KEY = 'ln_nation_theme';
+
+function applyNationTheme(themeClass) {
+  document.body.classList.remove(
+    'nation-apple',
+    'nation-lilith',
+    'nation-cloud',
+    'nation-pigeon',
+    'nation-north',
+    'nation-wasteland',
+    'nation-ruin'
+  );
+
+  if (themeClass) {
+    document.body.classList.add(themeClass);
+  }
+}
+
+const savedNationTheme = localStorage.getItem(NATION_THEME_KEY) || '';
+applyNationTheme(savedNationTheme);
+
+const nationSelect = document.getElementById('nationThemeSelect');
+if (nationSelect && savedNationTheme) {
+  nationSelect.value = savedNationTheme;
+}
+
+nationSelect?.addEventListener('change', (e) => {
+  const theme = e.target.value;
+  localStorage.setItem(NATION_THEME_KEY, theme);
+  applyNationTheme(theme);
+});
+
+function imageRepoFromId(id){
+  const s=String(id||"").trim().toLowerCase();
+  const types=["hair","dress","coat","top","bottom","hosiery","shoes","makeup","accessory","soul"];
+  const type=types.find(t=>s.startsWith(t));
+  return type ? IMAGE.itemRepos[type] : "";
+}
+function wardrobeImageFromId(id){
+  const clean=String(id||"").trim();
+  const repo=imageRepoFromId(clean);
+  return repo && clean ? `https://V1si0n-LNpr3D1cf0r.github.io/${repo}/${encodeURIComponent(clean)}.png` : PLACEHOLDER;
+}
+
+
+const IMAGE = {
+  icon: id => {
+    const cleanId = String(id)
+      .trim()
+      .replace(/\s*\(S\)$/i, "");
+
+    const encodedId = encodeURIComponent(cleanId);
+
+    return encodedId && !encodedId.startsWith("item_")
+      ? `https://raw.githubusercontent.com/V1si0n-LNpr3D1cf0r/mn-dump-icons/main/${encodedId}.png`
+      : PLACEHOLDER;
+  },
+
+  itemRepos: {
+    hair: "mn-dump-hair-b1",
+    dress: "mn-dump-dress-b1",
+    coat: "mn-dump-coat-b1",
+    top: "mn-dump-top-b1",
+    bottom: "mn-dump-bottom-b1",
+    hosiery: "mn-dump-hosiery-b1",
+    shoes: "mn-dump-shoes-b1",
+    makeup: "mn-dump-makeup-b1",
+    accessory: "mn-dump-accessory-b1",
+    soul: "mn-dump-soul-b1"
+  },
+
+  item: item => {
+    if (item.img) return item.img;
+
+    const bestId = getBestId(item);
+
+    if (!bestId || String(bestId).startsWith("item_")) {
+      return PLACEHOLDER;
+    }
+
+    const explicitType = (item.type || item.subtype || "")
+      .toLowerCase()
+      .trim();
+
+    const repo = IMAGE.itemRepos[explicitType] || imageRepoFromId(bestId);
+
+    return repo
+      ? `https://V1si0n-LNpr3D1cf0r.github.io/${repo}/${encodeURIComponent(String(bestId).trim())}.png`
+      : PLACEHOLDER;
+  },
+
+  card(item) {
+    if (!item) return "";
+
+    const id = String(getBestId(item) || "");
+    const number = id.replace(/^[a-z]+/i, "");
+
+    if (!number) return "";
+
+    const type = String(val(item, "type", "subtype") || "").toLowerCase();
+    const repos = {
+    hair: "mn-dump-hair-b1",
+    dress: "mn-dump-dress-b1",
+    coat: "mn-dump-coat-b1",
+    top: "mn-dump-top-b1",
+    bottom: "mn-dump-bottom-b1",
+    hosiery: "mn-dump-hosiery-b1",
+    shoes: "mn-dump-shoes-b1",
+    makeup: "mn-dump-makeup-b1",
+    accessory: "mn-dump-accessory-b1",
+    soul: "mn-dump-soul-b1"
+};
+
+const repo = `https://V1si0n-LNpr3D1cf0r.github.io/${repos[type]}`;
+
+    if (!repo) return "";
+
+    return `${repo}/${number}_card.png`;
+},
+
+  breakdown: (suit, id) => {
+    const base = "https://raw.githubusercontent.com/V1si0n-LNpr3D1cf0r/mn-dump-breakdown/main/";
+    const cleanId = String(id || "").trim();
+    const suitName = String(suit || "").trim();
+
+    if (!cleanId) return PLACEHOLDER;
+
+    if (cleanId.includes("-")) {
+      return base + encodeURIComponent(cleanId) + ".png";
+    }
+
+    if (!suitName) {
+      return base + encodeURIComponent(cleanId) + ".png";
+    }
+
+    return base + encodeURIComponent(`${suitName}-${cleanId}`) + ".png";
+  }
+};
+
+function ownedKey(sid){ return "lnOwned:" + sid; }
+function readOwned(sid){
+  try{
+    let raw = localStorage.getItem(ownedKey(sid));
+    const legacy = localStorage.getItem("lnOwned");
+    if(raw == null && legacy != null){
+      raw = legacy;
+      localStorage.setItem(ownedKey(sid), legacy);
+      localStorage.setItem("lnOwned_before_servers", legacy); localStorage.removeItem("lnOwned");
+    }
+    const list = JSON.parse(raw || "[]");
+    return persistOwnedIds(Array.isArray(list) ? list : []);
+  }catch(e){ return []; }
+}
+
+function normalizeOwnedIds(rawList, items){
+  const toCanonical = new Map();
+  (items || []).forEach(it => {
+    const cid = String(it.internal_id == null ? "" : it.internal_id).trim();
+    if(!cid) return;
+    toCanonical.set(cid, cid);
+    const displayId = String(it.id == null ? "" : it.id).trim();
+    if(displayId && !displayId.startsWith("item_") && !toCanonical.has(displayId)) toCanonical.set(displayId, cid);
+    const itemKey = String(it.item_key == null ? "" : it.item_key).trim();
+    if(itemKey && !toCanonical.has(itemKey)) toCanonical.set(itemKey, cid);
+  });
+
+  const out = new Set();
+  (rawList || []).forEach(raw => {
+    const key = String(raw == null ? "" : raw).trim().replace(/\.0+$/, "");
+    if(!key) return;
+    const cid = toCanonical.get(key);
+    if(cid) out.add(cid);
+  });
+  return out;
+}
+
+function sanitizeOwnedPayload(rawList, items){
+  const resolve = normalizeOwnedIds(rawList, items);
+  const out = new Set(resolve);
+  (rawList || []).forEach(raw => {
+    const key = String(raw == null ? "" : raw).trim().replace(/\.0+$/, "");
+    if(!key || key.startsWith("item_")) return;
+    if(resolve.has(key)) return;
+    if(/^\d+$/.test(key) && Number(key) > 0) out.add(key);
+  });
+  return Array.from(out);
+}
+
+function persistOwnedIds(list){
+  return Array.from(new Set(
+    (list || [])
+      .map(x => String(x == null ? "" : x).trim().replace(/\.0+$/, ""))
+      .filter(x => x && !x.startsWith("item_") && /^\d+$/.test(x) && Number(x) > 0)
+  ));
+}
+
+let ownedServerId = wardrobeServerId();
+const state = {
+  items:[],filtered:[],owned:new Set(readOwned(wardrobeServerId())),
+  itemMode: "cards",
+  view: "home",
+  serverNames:[],
+  itemPage:1,itemPerPage:48, ownedFilter:"all",
+  crafting:[],craftFiltered:[],craftPage:1,
+  stages:[],stageFiltered:[],stagePage:1,
+  breakdowns:[],themes:{},themeMode:"Simple",
+  closetPage: 1, closetPerPage: 48,
+  music:[], musicFiltered:[], musicPage:1,
+
+  suitGallery: { suits: [], filtered: [], page: 1, perPage: 50, server: "", loaded: false},
+};
+
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val = (o,...keys) => { for(const k of keys){ if(o[k]!==undefined && o[k]!==null && String(o[k]).trim()!=="") return String(o[k]).trim(); } return ""; };
+const formatBool = v => { const s = String(v||"").trim().toLowerCase(); return ["true","yes","1"].includes(s)?"Yes":["false","no","0"].includes(s)?"No":v; };
+
+let serverMap = {};
+
+async function loadServerNames() {
+  try {
+    if (!DATA.serverNames) return;
+
+    const rows = await fetchCSV(DATA.serverNames);
+    state.serverNames = rows;
+
+    serverMap = {};
+
+    rows.forEach(row => {
+      const id = val(row, "internal_id", "id");
+      const name = val(row, "en name", "name")
+        .toLowerCase()
+        .trim();
+
+      if (id) serverMap[id] = row;
+      if (name) serverMap[name] = row;
+    });
+
+  } catch (e) {
+    state.serverNames = [];
+    serverMap = {};
+  }
+}
+
+function parseCSV(text){
+  const rows=[];let row=[],cell="",quoted=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i],n=text[i+1];
+    if(c==='"'){if(quoted&&n==='"'){cell+='"';i++;}else quoted=!quoted}
+    else if(c===','&&!quoted){row.push(cell);cell=""}
+    else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&n==='\n')i++;row.push(cell);if(row.some(x=>x.trim()!==""))rows.push(row);row=[];cell=""}
+    else cell+=c;
+  }
+  if(cell!==""||row.length){row.push(cell);if(row.some(x=>x.trim()!==""))rows.push(row)}
+  if(!rows.length)return[];
+  const headers=rows.shift().map(x=>x.trim().toLowerCase());
+  return rows.map(r=>Object.fromEntries(headers.map((h,i)=>[h,(r[i]??"").trim()])));
+}
+async function fetchCSV(url){
+  const r=await fetch(url,{cache:"no-store"});
+  if(!r.ok) throw new Error("HTTP "+r.status);
+  return parseCSV(await r.text());
+}
+const OFFLINE_DATA_CACHE = {};
+
+async function loadServerData(server) {
+    server = String(server).toLowerCase();
+
+    const allowedServers = ["ln", "cn", "vn", "jp", "tw"];
+
+    if (!allowedServers.includes(server)) {
+        throw new Error("Unknown server: " + server);
+    }
+
+    if (OFFLINE_DATA_CACHE[server]) {
+        return OFFLINE_DATA_CACHE[server];
+    }
+
+    if (typeof DecompressionStream === "undefined") {
+        throw new Error("GZIP decompression is not supported.");
+    }
+
+    const dataUrl = new URL(
+  `data/${server}.dat`,
+  window.location.origin + "/stylist-encyclopedia/"
+);
+
+const response = await fetch(`./data/${server}.dat`);
+
+    if (!response.ok) {
+        throw new Error(`Failed to load ${server}.dat: ${response.status}`);
+    }
+
+    const scrambled = new Uint8Array(await response.arrayBuffer());
+
+    if (
+        scrambled.length < 4 ||
+        scrambled[0] !== 0x53 ||
+        scrambled[1] !== 0x45 ||
+        scrambled[2] !== 0x31
+    ) {
+        throw new Error("Invalid dataset: " + server);
+    }
+
+    const key = new TextEncoder().encode(
+        "StylistEncyclopedia-Offline-v1"
+    );
+
+    const compressed = new Uint8Array(scrambled.length - 3);
+
+    for (let i = 3; i < scrambled.length; i++) {
+        compressed[i - 3] =
+            scrambled[i] ^ key[(i - 3) % key.length];
+    }
+
+    const stream = new Blob([compressed])
+        .stream()
+        .pipeThrough(new DecompressionStream("gzip"));
+
+    const text = await new Response(stream).text();
+    const data = JSON.parse(text);
+  ;
+
+    if (data.server !== server || !data.sheets) {
+        throw new Error("Dataset contents do not match " + server);
+    }
+
+    OFFLINE_DATA_CACHE[server] = data;
+    return data;
+}
+function saveOwned(){try{localStorage.setItem(ownedKey(ownedServerId),JSON.stringify([...state.owned]))}catch(e){}updateOwnedUI();noteOwnedChange();refreshSuitGalleryProgress()}
+function keyFor(item){return String(item.internal_id||item.id||"")}
+function isOwned(item){return item.internal_id?state.owned.has(String(item.internal_id)):state.owned.has(String(item.id))}
+function toggleOwned(item){
+  const internal_id = String(item.internal_id || "").trim();
+  if (!internal_id) return;
+
+  if (isOwned(item)) {
+    state.owned.delete(internal_id);
+  } else {
+    state.owned.add(internal_id);
+  }
+  saveOwned();
+  renderItems();
+  renderCloset();
+}
+const BACKUP_KEYS = { changes: "lnos.changesSinceBackup", snooze: "lnos.backupSnoozeAt", last: "lnos.lastBackup" };
+const BACKUP_THRESHOLD = 20;  
+const BACKUP_REPEAT = 40;
+function backupGet(key) { try { return Number(localStorage.getItem(key)) || 0; } catch (e) { return 0; } }
+function backupSet(key, v) { try { localStorage.setItem(key, String(v)); } catch (e) {} }
+
+function noteOwnedChange() {
+  backupSet(BACKUP_KEYS.changes, backupGet(BACKUP_KEYS.changes) + 1);
+  maybeShowBackupReminder();
+}
+
+function markBackupDone() {
+  backupSet(BACKUP_KEYS.changes, 0);
+  backupSet(BACKUP_KEYS.snooze, 0);
+  backupSet(BACKUP_KEYS.last, Date.now());
+  const el = document.getElementById("backupReminder");
+  if (el) el.hidden = true;
+}
+
+function maybeShowBackupReminder() {
+  const changes = backupGet(BACKUP_KEYS.changes);
+  const snooze = backupGet(BACKUP_KEYS.snooze);
+  if (changes < BACKUP_THRESHOLD || changes - snooze < (snooze ? BACKUP_REPEAT : BACKUP_THRESHOLD)) return;
+  if (!state.owned || state.owned.size < 5) return;
+
+  let el = document.getElementById("backupReminder");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "backupReminder";
+    el.setAttribute("role", "status");
+    el.innerHTML = `
+      <span id="backupReminderText"></span>
+      <button type="button" class="btn primary" id="backupReminderExport">Export backup</button>
+      <button type="button" class="btn" id="backupReminderLater">Later</button>`;
+    document.body.appendChild(el);
+    document.getElementById("backupReminderExport").onclick = () => {
+      const b = document.getElementById("exportBtn");
+      if (b) b.click();
+    };
+    document.getElementById("backupReminderLater").onclick = () => {
+      backupSet(BACKUP_KEYS.snooze, backupGet(BACKUP_KEYS.changes));
+      el.hidden = true;
+    };
+  }
+  const last = backupGet(BACKUP_KEYS.last);
+  const when = last ? `Your last backup was ${new Date(last).toLocaleDateString()}.` : "You haven't backed up yet.";
+  document.getElementById("backupReminderText").innerHTML =
+    `<b>Back up your wardrobe?</b> Your list is only stored in this browser. ${when}`;
+  el.hidden = false;
+}
+
+function updateOwnedUI() {
+  const total = state.items.length;
+  const count = state.items.reduce(
+    (n, item) => n + (isOwned(item) ? 1 : 0),
+    0
+  );
+
+  const pct = total
+    ? Math.min(100, (count / total) * 100)
+    : 0;
+
+  const statOwned = document.getElementById("statOwned");
+  const saveCount = document.getElementById("encyclopediaSaveCount");
+  const savePercent = document.getElementById("encyclopediaSavePercent");
+  const saveBar = document.getElementById("encyclopediaSaveBar");
+  const ownedText = document.getElementById("ownedText");
+  const ownedBar = document.getElementById("ownedBar");
+
+  if (statOwned) statOwned.textContent = count;
+  if (saveCount) {
+    saveCount.textContent =
+      `${count.toLocaleString()} / ${total.toLocaleString()} owned`;
+  }
+  if (savePercent) savePercent.textContent = pct.toFixed(1) + "%";
+  if (saveBar) saveBar.style.width = pct + "%";
+
+  if (ownedText) {
+    ownedText.textContent =
+      `${count.toLocaleString()} / ${total.toLocaleString()}`;
+  }
+  if (ownedBar) ownedBar.style.width = pct + "%";
+}
+function setView(name, skipSuitGalleryLoad = false){
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
+  state.view=name;window.scrollTo({top:0,behavior:"smooth"});
+  closeMobileSidebar();
+  if(name==="closet")renderCloset();
+  if(name==="suitgallery" && !skipSuitGalleryLoad){
+  const serverId = wardrobeServerId();
+  if(state.suitGallery.loaded && state.suitGallery.server === serverId) renderSuitGallery();
+  else loadSuitGallery();
+}
+}
+
+(function setupSupportLinks(){
+  const url = String(SUPPORT_PAGE_URL || "").trim();
+  const mainLink = document.getElementById("supportPatreonLink");
+  const status = document.getElementById("supportStatus");
+  const validPatreonUrl = /^https:\/\/(www\.)?patreon\.com\/[A-Za-z0-9_./?=#%-]+$/i.test(url);
+
+  if(mainLink && validPatreonUrl){
+    mainLink.href = url;
+    mainLink.target = "_blank";
+    mainLink.rel = "noopener noreferrer";
+    mainLink.classList.remove("is-disabled");
+    mainLink.removeAttribute("aria-disabled");
+    mainLink.removeAttribute("tabindex");
+    mainLink.textContent = "Support on Patreon ↗";
+    if(status) status.textContent = "Thank you for helping keep this fan-made resource going!";
+  }
+})();
+
+function goToSupportPanel(){
+  setView("home");
+  document.getElementById("supportPanel")?.scrollIntoView({behavior:"smooth",block:"center"});
+}
+document.getElementById("supportJumpBtn")?.addEventListener("click", goToSupportPanel);
+document.getElementById("footerSupportLink")?.addEventListener("click", event=>{
+  event.preventDefault();
+  goToSupportPanel();
+});
+function goToCommunityPanel(){
+  setView("home");
+  document.getElementById("communityPanel")?.scrollIntoView({behavior:"smooth",block:"center"});
+}
+document.getElementById("discordJumpBtn")?.addEventListener("click", goToCommunityPanel);
+document.getElementById("footerCommunityLink")?.addEventListener("click", event=>{
+  event.preventDefault();
+  goToCommunityPanel();
+});
+function closeMobileSidebar(){
+  document.body.classList.remove("mobile-sidebar-open");
+  const toggle = document.getElementById("mobileNavToggle");
+  if (toggle) { toggle.setAttribute("aria-expanded", "false"); toggle.setAttribute("aria-label", "Open navigation"); }
+}
+function openMobileSidebar(){
+  document.body.classList.add("mobile-sidebar-open");
+  const toggle = document.getElementById("mobileNavToggle");
+  if (toggle) { toggle.setAttribute("aria-expanded", "true"); toggle.setAttribute("aria-label", "Close navigation"); }
+}
+document.getElementById("mobileNavToggle")?.addEventListener("click", () => {
+  if (document.body.classList.contains("mobile-sidebar-open")) closeMobileSidebar();
+  else openMobileSidebar();
+});
+document.getElementById("mobileSidebarBackdrop")?.addEventListener("click", closeMobileSidebar);
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{setView(b.dataset.view);});
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>setView(b.dataset.go));
+document.getElementById('quickStartGrid')?.addEventListener('click', (e) => {
+  const target = e.target;
+  const card = target && target.nodeType === 1 && typeof target.closest === 'function'
+    ? target.closest('.quick-start-card')
+    : null;
+  if (!card) return;
+
+  const action = card.getAttribute('data-action');
+  if (!action) return;
+
+  if (action == 'community') {
+    window.location.href = 'board.html';
+    return;
+  }
+
+  if (action == 'games') {
+    window.location.href = 'games.html';
+    return;
+  }
+
+  const actionToView = {
+  encyclopedia: 'encyclopedia',
+  closet: 'closet',
+  stages: 'stages',
+  breakdown: 'breakdown',
+  themes: 'themes',
+  music: 'music',
+  suitgallery: 'suitgallery',
+  tasksuits: 'tasksuits',
+};
+
+  const viewName = actionToView[action];
+  if (viewName) {
+    setView(viewName);
+  }
+});
+document.getElementById("darkBtn").onclick = () => {
+  document.body.classList.toggle("dark");
+  localStorage.setItem("lnDark", document.body.classList.contains("dark") ? "1" : "0");
+};
+if(localStorage.getItem("lnDark")==="1")document.body.classList.add("dark");
+
+function populateSelect(id,values,label){
+  const s=document.getElementById(id); if(!s)return;
+  const old=s.value; s.innerHTML=`<option value="">${esc(label)}</option>`;
+  [...new Set(values.filter(Boolean).map(String))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).forEach(v=>{
+    const o=document.createElement("option");o.value=v;o.textContent=v;s.appendChild(o)
+  }); if([...s.options].some(o=>o.value===old))s.value=old;
+}
+function initItemFilters(){
+  populateSelect("typeFilter",["Hair","Dress","Coat","Top","Bottom","Hosiery","Shoes","Makeup","Accessory","Soul"],"All Types");
+  const cats = [...state.items.map(i=>val(i,"category")),"Apple","Lilith","Cloud","Pigeon","North","Wasteland","Ruin","Story Suits","Classic","Luxury","Festivals","Troupe","4 Seasons","Stars","Happiness","Gallery"];
+  populateSelect("categoryFilter",cats,"All Category");
+  populateSelect("closetCatFilter",cats,"All Categories");
+  populateSelect("colorFilter",state.items.map(i=>val(i,"maincolor","main color")),"All Main Colors");
+  populateSelect("tagFilter",[...state.items.map(i=>val(i,"tag1")), ...state.items.map(i=>val(i,"tag2"))],"All Tags");
+  populateSelect("otherColorFilter",state.items.map(i=>val(i,"othercolor","other color")),"All Other Colors");
+  populateSelect("tertiaryColorFilter",state.items.map(i=>val(i,"tertiary")),"All Tertiary Colors");
+  populateSelect("accessorySubtypeFilter",state.items.filter(i => val(i, "type").toLowerCase() === "accessory").map(i => val(i, "subtype")),"All Accessory Subtypes");
+  populateSelect("tag1Filter",state.items.map(i=>val(i,"tag1")),"All Tag 1");
+  populateSelect("tag2Filter",state.items.map(i=>val(i,"tag2")),"All Tag 2");
+}
+function itemMatches(item){
+  const q=document.getElementById("itemSearch").value.toLowerCase().trim();
+  const type=document.getElementById("typeFilter").value.toLowerCase(), rarity=document.getElementById("rarityFilter").value;
+  const cat=document.getElementById("categoryFilter").value, color=document.getElementById("colorFilter").value;
+  const tag=document.getElementById("tagFilter").value;
+  const other=document.getElementById("otherColorFilter").value;
+  const tertiary=document.getElementById("tertiaryColorFilter").value;
+  const accessorySubtype=document.getElementById("accessorySubtypeFilter").value;
+  const tag1=document.getElementById("tag1Filter").value, tag2=document.getElementById("tag2Filter").value;
+  const pose=document.getElementById("poseFilter").checked, animated=document.getElementById("animatedFilter").checked, inSuit=document.getElementById("inSuitFilter").checked;
+  const colors=[val(item,"maincolor","main color"),val(item,"othercolor","other color"),val(item,"tertiary")];if(type && val(item,"type").toLowerCase()!==type)return false;
+  if (accessorySubtype && (val(item, "type").toLowerCase() !== "accessory" || val(item, "subtype") !== accessorySubtype)) return false; if(rarity && String(item.rarity)!==rarity)return false; if(cat && val(item,"category")!==cat)return false;
+  if(color && !colors.includes(color))return false; if(other && !colors.includes(other))return false; if(tertiary && !colors.includes(tertiary))return false;
+  if(tag && ![val(item,"tag1"),val(item,"tag2")].includes(tag))return false; if(tag1 && val(item,"tag1")!==tag1)return false; if(tag2 && val(item,"tag2")!==tag2)return false;
+  if(pose && !/^(yes|true|1)$/i.test(val(item,"pose")))return false; if(animated && !/^(yes|true|1)$/i.test(val(item,"animated")))return false; if(inSuit && !/^(yes|true|1)$/i.test(val(item,"inasuit","in a suit")))return false;
+  if(state.ownedFilter==="owned"&&!isOwned(item))return false; if(state.ownedFilter==="unowned"&&isOwned(item))return false;
+  if(q){
+    const explicitNo = q.match(/^(?:no\.?|#)\s*(\d{1,5})$/i);
+    if(explicitNo){
+      const n = Number(explicitNo[1]);
+      if (itemNo(item) !== n) return false;
+    }else if(/^\d+$/.test(q)){
+      if (itemNo(item) !== Number(q)) return false;
+    }else{
+      const terms=q.split(/\s+/).filter(Boolean),text=Object.values(item).join(" ").toLowerCase();
+      if(!terms.every(t=>text.includes(t)))return false;
+    }
+  }
+  return true;
+}
+function filterItems(){state.itemPage=1;state.filtered=state.items.filter(itemMatches);renderItems()}
+
+function getBadgeStyle(tagName) {
+  if (!tagName) return '';
+  const tagColors = {
+    "Sun Care": "#f28c3a", "Dancer": "#f26c6c", "Floral": "#e38b84", "Winter": "#7b9ca6",
+    "Sailor": "#4f7fd8", "Traditional": "#df6b4f", "Bunny": "#f47cc6", "Lady": "#d9a23b",
+    "Britain": "#5b74c9", "Swimsuit": "#54b6dc", "Shower": "#62c8cb", "Kimono": "#d98b78",
+    "Lolita": "#f35fa8", "Gothic": "#6b5b5b", "Sports": "#5aa9df", "Street": "#6d6ab3",
+    "Pajamas": "#b28acb", "Wedding": "#b99b9b", "Army": "#73863d", "Chic": "#757575",
+    "Preppy": "#a94a4a", "Unisex": "#6a9556", "Future": "#6d9dc5", "Fairy": "#ff6f9f",
+    "Apron": "#c95d5d", "Cheongsam": "#d66a6a", "Maiden": "#666666", "Evening Gown": "#7261b6",
+    "Musician": "#cf5a5a", "Workwear": "#5f93c6", "Animal": "#bf8b78", "Goddess": "#c887db",
+    "POP": "#f15b5b", "Homewear": "#e6a27b", "Chinese Classical": "#6b5252", "Multicultural": "#d6ad2e",
+    "Republic of China": "#6c79a8", "European": "#5d5d5d", "Swordsman": "#5c8fd8", "Rain": "#6ab37c",
+    "Modern China": "#8a7070", "Dryad": "#7b6666", "Bohemia": "#f38a34", "Paramedics": "#6bc7c7"
+  };
+
+  const color = tagColors[tagName] || "#757575";
+  return `background-color: ${color}; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; display: inline-block; margin: 2px;`;
+}
+
+function getCharacteristics(item) {
+  const raw = val(item, "characteristic");
+
+  if (!raw) return [];
+
+  return raw
+    .split(/[,;\n]/)
+    .map(value => value.trim())
+    .filter(Boolean);
+}
+
+function characteristicBadges(item, limit = 3) {
+  return getCharacteristics(item)
+    .slice(0, limit)
+    .map(value => `
+      <span class="badge characteristic-badge">
+        ${esc(value)}
+      </span>
+    `)
+    .join("");
+}
+
+function getLegacyImageId(scorerId, itemType = "") {
+    const id = String(scorerId || "").trim();
+    const typeName = String(itemType || "").trim().toLowerCase();
+
+    if (!id) return "";
+
+    if (id.startsWith("88")) {
+        if (typeName === "soul") {
+            return "soul" + String(Number(id.slice(3)));
+        }
+
+    }
+
+    if (id.startsWith("18")) {
+        return "accessory" + id[0] + id.slice(2);
+    }
+
+    const mappings = {
+        "1": "hair",
+        "2": "dress",
+        "3": "coat",
+        "4": "top",
+        "5": "bottom",
+        "6": "hosiery",
+        "7": "shoes",
+        "8": "accessory",
+        "9": "makeup"
+    };
+
+    const type = mappings[id[0]];
+    if (!type) return "";
+
+    return type + String(Number(id.slice(1)));
+}
+
+function itemNo(item) {
+  if (!item) return null;
+  const scorerId = val(item, "scorer_id", "internal_id");
+  const itemType = val(item, "type", "subtype");
+  const legacyImageId = getLegacyImageId(scorerId, itemType);
+  if (!legacyImageId) return null;
+
+  const numericSuffix = String(legacyImageId).match(/(\d+)$/);
+  return numericSuffix ? Number(numericSuffix[1]) : null;
+}
+function itemDisplayType(item) {
+  const type = val(item, "type");
+  const subtype = val(item, "subtype");
+
+  if (type.toLowerCase() === "accessory" && subtype) {
+    return subtype;
+  }
+
+  return type || subtype || "Item";
+}
+function itemCard(item){
+  const owned = isOwned(item);
+
+  const iconId = getIconId(item);
+  const img = IMAGE.icon(iconId);
+
+  const name = val(item,"name") || "Unknown Item";
+  const type = itemDisplayType(item);
+  const tags = [val(item,"tag1"),val(item,"tag2")].filter(Boolean);
+  const missingData = (!val(item,"name") || !item.rarity || !val(item,"type")) ? "missing-data" : "";
+
+  const identity = item.item_key || item.scorer_id || item.id || item.internal_id;
+
+  return `<article class="card ${owned?"owned":""} ${missingData}">
+    <button class="btn small card-copy-name" type="button" title="Copy item name" aria-label="Copy item name" data-copy-name="${esc(name)}">⧉</button>
+    <button class="heart ${owned?"on":""}" title="${owned?"Remove from owned items":"Add to owned items"}" data-id="${esc(identity)}">${owned?"♥":"♡"}</button>
+    <div class="card-img" data-open="${esc(identity)}"><img src="${esc(img)}" loading="lazy" onerror="this.onerror=null;this.src='${PLACEHOLDER}'"></div>
+    <div class="card-body" data-open="${esc(identity)}">
+      <div class="card-name"><span class="item-name-link" data-open="${esc(identity)}">${esc(name)}</span></div>
+      <div class="card-sub">${esc(type)} • ${itemNo(item)!==null?"No."+itemNo(item)+" • ":""}${esc(item.rarity||"0")}♥</div>
+      <div class="badges">${tags.slice(0,2).map(t=>`<span class="badge" style="${getBadgeStyle(t)}">${esc(t)}</span>`).join("")}</div>
+    </div>
+  </article>`;
+}
+
+
+function tableRow(item){
+  const iconId = getIconId(item);
+  let img = IMAGE.icon(iconId);
+  if (img === PLACEHOLDER) img = IMAGE.item(item);
+  const owned=isOwned(item);
+  const tag=(x)=>x?`<span class="badge" style="${getBadgeStyle(x)}">${esc(x)}</span>`:"-";
+  const colorMap={
+    White:"#fff",Black:"#222",Pink:"#ffc0cb",Red:"#e74c3c",Orange:"#f39c12",
+    Yellow:"#f1c40f",Green:"#55b96b",Blue:"#4b8ed8",Purple:"#9b6acb",
+    Brown:"#9a6b45",Gray:"#999",Grey:"#999",Gold:"#d8ae45",Silver:"#bfc7d5"
+  };
+  const color=(x)=>x?`<span class="color-value"><i class="color-swatch" style="background:${colorMap[x]||"#ddd"}"></i>${esc(x)}</span>`:"-";
+  return `<tr>
+    <td class="wardrobe-save-cell"><input type="checkbox" ${owned?"checked":""} data-row-own="${esc(item.item_key || item.scorer_id || item.internal_id)}"></td>
+    <td class="name-cell"><b><span class="item-name-link" data-open="${esc(item.item_key || item.scorer_id || item.internal_id)}">${esc(val(item,"name")||"Unknown")}</span></b> <button class="btn small card-copy-name table-copy-name" type="button" title="Copy item name" aria-label="Copy item name" data-copy-name="${esc(val(item,"name")||"Unknown")}">⧉</button></td>
+    <td>${esc(itemDisplayType(item))}</td>
+    <td>${esc(val(item,"subtype")||"-")}</td>
+    <td>${esc(item.rarity||"0")}♥</td>
+    <td>${esc(item.gorgeous||"-")}</td><td>${esc(item.simple||"-")}</td><td>${esc(item.elegant||"-")}</td>
+    <td>${esc(item.lively||"-")}</td><td>${esc(item.mature||"-")}</td><td>${esc(item.cute||"-")}</td>
+    <td>${esc(item.sexy||"-")}</td><td>${esc(item.pure||"-")}</td><td>${esc(item.warm||"-")}</td><td>${esc(item.cool||"-")}</td>
+    <td>${color(val(item,"maincolor","main color"))}</td>
+    <td>${color(val(item,"othercolor","other color"))}</td>
+    <td>${color(val(item,"tertiary"))}</td>
+    <td>${esc(val(item,"category")||"-")}</td>
+    <td class="suit-cell">${esc(val(item,"suit")||"-")}</td>
+    <td>${tag(val(item,"tag1"))}</td><td>${tag(val(item,"tag2"))}</td>
+    <td>${formatBool(val(item,"inasuit","in a suit"))}</td><td>${formatBool(item.pose)}</td><td>${formatBool(item.animated)}</td>
+    <td><img class="table-img" src="${esc(img)}" loading="lazy" onerror="this.onerror=null;this.src='${PLACEHOLDER}'"></td>
+    <td><button class="btn small" data-open="${esc(item.item_key || item.scorer_id || item.internal_id)}">Details</button></td>
+  </tr>`
+}
+function renderItems(){
+  const container=document.getElementById("itemResults"), total=state.filtered.length;
+  document.getElementById("itemCount").textContent=`${total.toLocaleString()} items`;
+  const pages=Math.max(1,Math.ceil(total/state.itemPerPage));state.itemPage=Math.min(state.itemPage,pages);
+  const start=(state.itemPage-1)*state.itemPerPage, page=state.filtered.slice(start,start+state.itemPerPage);
+  document.getElementById("pageInfo").textContent=`Page ${state.itemPage} / ${pages}`;
+  if(!page.length){container.className="grid";container.innerHTML='<div class="loading">No items match these filters.</div>';renderPagination("itemPagination",0,1,()=>{});return}
+
+  if(state.itemMode==="cards"){
+    container.className="grid";
+    container.innerHTML=page.map(itemCard).join("");
+  }else {
+    container.className="table-wrap";
+    container.innerHTML=`<table class="table wardrobe-table"><thead><tr>
+      <th>Save</th><th>Name</th><th>Type</th><th>Sub Type</th><th>Rarity</th>
+      <th>Gorgeous</th><th>Simple</th><th>Elegant</th><th>Lively</th><th>Mature</th>
+      <th>Cute</th><th>Sexy</th><th>Pure</th><th>Warm</th><th>Cool</th>
+      <th>Main Color</th><th>Other Color</th><th>Tertiary Color</th>
+      <th>Category</th><th>Suit</th><th>Tag 1</th><th>Tag 2</th>
+      <th>In Suit</th><th>Pose</th><th>Animated</th><th>Image</th><th></th>
+      </tr></thead><tbody>${page.map(tableRow).join("")}</tbody></table>`
+      }
+  const findItem = key => state.items.find(x =>
+  String(x.item_key || x.scorer_id || x.internal_id) === String(key)
+);
+
+container.querySelectorAll(".heart").forEach(b => b.onclick = e => {
+  e.stopPropagation();
+  const item = findItem(b.dataset.id);
+  if(item) toggleOwned(item);
+});
+
+container.querySelectorAll("[data-row-own]").forEach(b => b.onchange = () => {
+  const item = findItem(b.dataset.rowOwn);
+  if(item) toggleOwned(item);
+});
+
+container.querySelectorAll("[data-open]").forEach(el => el.onclick = e => {
+  e.stopPropagation();
+  const item = findItem(el.dataset.open);
+  if(item) openItem(item);
+});
+
+container.querySelectorAll("[data-copy-name]").forEach(button => {
+  button.onclick = async e => {
+    e.preventDefault();
+    e.stopPropagation();
+    const original = button.textContent;
+    try {
+      const name = button.dataset.copyName;
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(name);
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = name;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        const copied = document.execCommand("copy");
+        temp.remove();
+        if (!copied) throw new Error("Clipboard copy failed");
+      }
+      button.textContent = "Copied!";
+      button.classList.add("copied");
+      setTimeout(() => {
+        if (button.isConnected) {
+          button.textContent = original;
+          button.classList.remove("copied");
+        }
+      }, 1400);
+    } catch (error) {
+      button.textContent = "Copy failed";
+    }
+  };
+});
+  renderPagination("itemPagination",pages,state.itemPage,p=>{state.itemPage=p;renderItems()});
+}
+function renderPagination(id,total,current,go){
+  const els=[document.getElementById(id),document.getElementById(id+"Top")].filter(Boolean);
+  if(!els.length)return;
+  const res=document.getElementById(id.replace(/Pagination$/,"Results"));
+
+  if(total<=1){els.forEach(e=>{e.innerHTML=""});return}
+  const btn=(p,label,dis,cls,title)=>`<button type="button" class="${cls||""}" ${dis?"disabled":""} data-p="${p}"${title?` title="${title}" aria-label="${title}"`:""}>${label}</button>`;
+  let h=btn(1,"«",current===1,"","First page")+btn(current-1,"‹",current===1,"","Previous page");
+  const from=Math.max(1,Math.min(current-2,total-4)),to=Math.min(total,from+4);
+  if(from>1){h+=btn(1,"1",false);if(from>2)h+='<span class="pg-gap">…</span>'}
+  for(let p=from;p<=to;p++)h+=p===current?`<button type="button" class="pg-cur" disabled data-p="${p}">${p}</button>`:btn(p,p,false);
+  if(to<total){if(to<total-1)h+='<span class="pg-gap">…</span>';h+=btn(total,total,false)}
+  h+=btn(current+1,"›",current===total,"","Next page")+btn(total,"»",current===total,"","Last page");
+  h+=`<span class="pg-jumpbox"><input type="number" class="pg-jump" min="1" max="${total}" inputmode="numeric" placeholder="Page" aria-label="Go to page"><button type="button" class="pg-go">Go</button></span>`;
+  els.forEach(el=>{
+    el.innerHTML=h;
+    el.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>go(Number(b.dataset.p)));
+    const inp=el.querySelector(".pg-jump"),jump=()=>{const p=Math.min(total,Math.max(1,parseInt(inp.value,10)||0));if(inp.value!==""&&p!==current)go(p)};
+    el.querySelector(".pg-go").onclick=jump;inp.onkeydown=e=>{if(e.key==="Enter")jump()};
+  });
+}
+function openItem(item){
+  const itemDisplayName = val(item,"name") || "Unknown Item";
+  const stats=["gorgeous","simple","elegant","lively","mature","cute","sexy","pure","warm","cool"].filter(k=>item[k]!==undefined&&item[k]!=="");
+  const img=IMAGE.card(item),owned=isOwned(item);
+  const tag=(x)=>x?`<span class="badge" style="${getBadgeStyle(x)}">${esc(x)}</span>`:"";
+
+  let serverHTML = "";
+  const itemNameKey = val(item, "name").toLowerCase();
+const itemIdKey = val(item, "scorer_id", "internal_id");
+const serverMatch = serverMap[itemNameKey] || (itemIdKey ? serverMap[itemIdKey] : null);
+
+  if (serverMatch) {
+      const servers = ["FR Name", "CN Name", "TW Name", "JP Name", "VN Name", "KR Name", "IN Name", "TH Name", "SEA Name"];
+      const serverTags = servers.map(k => serverMatch[k.toLowerCase()] ? `<div class="info"><b>${k.replace(' Name','')}</b>${esc(serverMatch[k.toLowerCase()])}</div>` : "").filter(Boolean).join("");
+      if (serverTags) {
+          serverHTML = `<h4 style="margin: 22px 0 8px; color: #6d5060; font-size: 16px; border-bottom: 1px solid var(--line); padding-bottom: 6px;">Name by Server</h4>
+                        <div class="info-grid" style="grid-template-columns: repeat(3, minmax(0,1fr))">${serverTags}</div>`;
+      }
+  }
+
+  document.getElementById("modal").innerHTML=`<div class="modal-head"><h3>${esc(itemDisplayName)}</h3><button class="close" onclick="closeModal()" aria-label="Close item details">×</button></div>
+  <div class="detail"><div class="detail-img"><img src="${esc(img)}" onerror="this.onerror=null;this.src='${PLACEHOLDER}'"></div>
+  <div><div class="badges"><span class="badge">${esc(itemDisplayType(item))}</span><span class="badge">${esc(item.rarity||0)}♥</span></div>
+  <p>${esc(val(item,"desc","description"))}</p><div class="item-characteristics">
+  <h4>Characteristics</h4>
+  <div class="badges">
+    ${
+      characteristicBadges(item, 999) ||
+      '<span class="characteristic-empty">None listed</span>'
+    }
+  </div>
+</div>
+<button class="btn ${owned?"danger":"primary"}" id="modalOwn">${owned?"♥ Remove from closet":"♡ Add to closet"}</button>
+  <div class="info-grid">
+  ${[["Type",val(item,"type")],["Sub Type",val(item,"subtype")],["Category / Nation",val(item,"category")],["Suit",val(item,"suit")],["Main Color",val(item,"maincolor","main color")],["Other Color",val(item,"othercolor","other color")],["Tertiary",val(item,"tertiary")],["Tag 1",tag(val(item,"tag1"))],["Tag 2",tag(val(item,"tag2"))],["Pose",formatBool(val(item,"pose"))],["Animated",formatBool(val(item,"animated"))],["In Suit",formatBool(val(item,"inasuit","in a suit"))]].filter(x=>x[1] && x[1]!=="-" && x[1]!=="").map(x=>`<div class="info"><b>${esc(x[0])}</b>${x[0].includes("Tag")?x[1]:esc(x[1])}</div>`).join("")}</div>
+  ${stats.length?`<div class="score-grid">${stats.map(k=>`<div class="score"><b>${esc(item[k])}</b><span>${esc(k)}</span></div>`).join("")}</div>`:""}
+  ${serverHTML}
+  </div></div>`;
+  document.getElementById("modalOwn").onclick=()=>{toggleOwned(item);openItem(item)};
+
+  openModal();
+}
+
+function openModal(){document.getElementById("modalOverlay").classList.add("open")}
+function closeModal(){document.getElementById("modalOverlay").classList.remove("open")}
+document.getElementById("modalOverlay").onclick=e=>{if(e.target.id==="modalOverlay")closeModal()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeMobileSidebar();}});
+
+function renderCloset(){
+  const selectedCat = document.getElementById("closetCategoryFilter")?.value || "";
+  const items = state.items.filter(isOwned).filter(item => {
+    if (!selectedCat) return true;
+    return val(item, "type", "subtype").toLowerCase() === selectedCat.toLowerCase();
+  });
+
+  const c = document.getElementById("closetResults");
+  const total = items.length;
+  const pages = Math.max(1, Math.ceil(total / state.closetPerPage));
+  state.closetPage = Math.min(state.closetPage, pages);
+
+  if(!total){
+    c.innerHTML = '<div class="owned-empty">No items match this category in your closet.</div>';
+    renderPagination("closetPagination", 0, 1, ()=>{});
+    return;
+  }
+
+  const start = (state.closetPage - 1) * state.closetPerPage;
+  const pageItems = items.slice(start, start + state.closetPerPage);
+
+  c.innerHTML = pageItems.map(itemCard).join("");
+const findItem = key => state.items.find(x =>
+  String(x.item_key || x.scorer_id || x.internal_id) === String(key)
+);
+
+c.querySelectorAll(".heart").forEach(b => b.onclick = e => {
+  e.stopPropagation();
+  const item = findItem(b.dataset.id);
+  if(item) toggleOwned(item);
+});
+
+c.querySelectorAll("[data-open]").forEach(el => el.onclick = e => {
+  e.stopPropagation();
+  const item = findItem(el.dataset.open);
+  if(item) openItem(item);
+});
+
+  renderPagination("closetPagination", pages, state.closetPage, p => {
+    state.closetPage = p;
+    renderCloset();
+  });
+}
+
+document.getElementById("closetCategoryFilter")?.addEventListener("change", () => { state.closetPage = 1; renderCloset(); });
+document.getElementById("closetCatFilter")?.addEventListener("change", () => { state.closetPage = 1; renderCloset(); });
+
+document.getElementById("closetCategoryFilter")?.addEventListener("change", renderCloset);
+document.getElementById("closetCatFilter")?.addEventListener("change", renderCloset);
+document.querySelectorAll("[data-owned]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-owned]").forEach(x=>x.classList.remove("active"));b.classList.add("active");state.ownedFilter=b.dataset.owned;filterItems()});
+document.getElementById("cardsBtn").onclick = () => {
+  state.itemMode = "cards";
+  document.getElementById("cardsBtn").classList.add("active");
+  document.getElementById("tableBtn").classList.remove("active");
+  renderItems();
+};
+
+document.getElementById("tableBtn").onclick = () => {
+  state.itemMode = "table";
+  document.getElementById("tableBtn").classList.add("active");
+  document.getElementById("cardsBtn").classList.remove("active");
+  renderItems();
+};
+document.getElementById("clearFilters").onclick=()=>{document.getElementById("itemSearch").value="";["typeFilter","rarityFilter","categoryFilter","colorFilter","tagFilter","otherColorFilter","tertiaryColorFilter","tag1Filter","tag2Filter", "accessorySubtypeFilter"].forEach(id=>document.getElementById(id).value="");["poseFilter","animatedFilter","inSuitFilter"].forEach(id=>document.getElementById(id).checked=false);state.ownedFilter="all";document.querySelectorAll("[data-owned]").forEach(x=>x.classList.toggle("active",x.dataset.owned==="all"));filterItems()};
+["itemSearch","typeFilter","rarityFilter","categoryFilter","colorFilter","tagFilter","otherColorFilter","tertiaryColorFilter","tag1Filter","tag2Filter","accessorySubtypeFilter","poseFilter","animatedFilter","inSuitFilter"].forEach(id=>document.getElementById(id).addEventListener(id==="itemSearch"?"input":"change",()=>filterItems()));
+
+document.getElementById("saveFilteredEncyclopedia").onclick = () => {
+  state.filtered.forEach(i => {
+    if (i.internal_id) state.owned.add(String(i.internal_id).trim());
+  });
+  saveOwned();
+  renderItems();
+  renderCloset();
+};
+
+document.getElementById("removeFilteredEncyclopedia").onclick = () => {
+  state.filtered.forEach(i => {
+    if (i.internal_id) state.owned.delete(String(i.internal_id).trim());
+  });
+  saveOwned();
+  renderItems();
+  renderCloset();
+};
+document.getElementById("randomItem").onclick=()=>{if(state.items.length)openItem(state.items[Math.floor(Math.random()*state.items.length)])};
+document.getElementById("clearOwned").onclick=()=>{if(confirm("Clear your closet for the selected server only?")){state.owned.clear();saveOwned();renderItems();renderCloset()}};
+function backupToast(text) {
+  let t = document.getElementById("backupToast");
+  if (!t) { t = document.createElement("div"); t.id = "backupToast"; document.body.appendChild(t); }
+  t.innerHTML = '<span>Backup saved as <b>love-nikki-owned.json</b>. Nothing downloaded?</span><button class="btn" id="backupCopy">Copy backup text</button><button class="btn" id="backupClose">OK</button>';
+  t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, 20000);
+  document.getElementById("backupClose").onclick = () => { t.hidden = true; };
+  document.getElementById("backupCopy").onclick = async () => {
+    try { await navigator.clipboard.writeText(text); document.getElementById("backupCopy").textContent = "Copied!"; }
+    catch (e) { prompt("Copy this backup text and keep it somewhere safe:", text); }
+  };
+}
+async function saveBackupFile(text) {
+  const name = "love-nikki-owned.json", blob = new Blob([text], { type: "application/json" });
+  try {
+    const file = new File([blob], name, { type: "application/json" });
+    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) && navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: "Stylist Encyclopedia backup" }); backupToast(text); return true;
+    }
+  } catch (e) { if (e && e.name === "AbortError") return false; }
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = name; a.style.display = "none"; document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 4000);
+  backupToast(text); return true;
+}
+document.getElementById("exportBtn").onclick = async () => {
+  if (!state.items.length && !state.owned.size) {
+    alert("Wardrobe data is still loading. Please wait a moment and try again.");
+    return;
+  }
+
+  const exportedIds = [...state.owned]
+    .map(String)
+    .map(ownedId => {
+      const item = state.items.find(i =>
+        String(i.id || "").trim() === ownedId.trim() ||
+        String(i.internal_id || "").trim() === ownedId.trim()
+      );
+
+      if (item) {
+        return String(item.internal_id || item.id).trim();
+      }
+      return ownedId;
+    })
+    .filter(id => id && !String(id).startsWith("item_") && id !== "Loading...");
+
+  const uniqueIds = [...new Set(exportedIds)];
+  const servers = {};
+  (window.LN_SERVERS || []).forEach(sv => {
+    const list = sv.id === ownedServerId ? uniqueIds : readOwned(sv.id).map(String).filter(x => x && !x.startsWith("item_"));
+    if(list.length) servers[sv.id] = [...new Set(list)];
+  });
+  const backup = {version:2, servers:servers, server:ownedServerId, owned:uniqueIds};
+  if (await saveBackupFile(JSON.stringify(backup, null, 2))) markBackupDone();
+};
+window.lnDecodeWardrobe = function(input) {
+  const text = String(input == null ? "" : input).replace(/^\uFEFF/, "").trim();
+  if (!text) throw new Error("The selected file is empty.");
+
+  function decodeBase64Loose(str) {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    const out = []; let buf = 0, bits = 0;
+    for (let i = 0; i < str.length; i++) {
+      const c = str[i]; if (c === "=") continue;
+      const v = chars.indexOf(c); if (v < 0) continue;
+      buf = (buf << 6) | v; bits += 6;
+      if (bits >= 8) { bits -= 8; out.push((buf >> bits) & 255); buf &= (1 << bits) - 1; }
+    }
+    return out;
+  }
+  function rc4(keyStr, bytes) {
+    const S = []; let j = 0;
+    const key = Array.from(keyStr, c => c.charCodeAt(0));
+    for (let i = 0; i < 256; i++) S[i] = i;
+    for (let i = 0; i < 256; i++) { j = (j + S[i] + key[i % key.length]) % 256; [S[i], S[j]] = [S[j], S[i]]; }
+    const out = new Array(bytes.length); let i = 0; j = 0;
+    for (let n = 0; n < bytes.length; n++) {
+      i = (i + 1) % 256; j = (j + S[i]) % 256; [S[i], S[j]] = [S[j], S[i]];
+      out[n] = bytes[n] ^ S[(S[i] + S[j]) % 256];
+    }
+    return out;
+  }
+  function decodeClothesDate(value) {
+    const bytes = rc4("ELPSsYasdaKONGROO", decodeBase64Loose(value));
+    let decoded = "";
+    for (let i = 0; i < bytes.length; i += 8192) decoded += String.fromCharCode.apply(null, bytes.slice(i, i + 8192));
+    const ids = [], seen = new Set(), re = /\[([^\[\]]*)\]/g; let m;
+    while ((m = re.exec(decoded)) !== null) {
+      const id = m[1].trim().replace(/\.0+$/, "");
+      if (/^\d+$/.test(id) && id !== "0" && !seen.has(id)) { seen.add(id); ids.push(id); }
+    }
+    return ids;
+  }
+  function looksTyped(value) {
+    const lines = value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+    if (!lines.length) return false;
+    const valid = lines.filter(x => /^[a-zA-Z]\d+$/.test(x)).length;
+    return valid / lines.length > 0.6;
+  }
+  function parseTyped(value) {
+    const ids = [];
+    value.split(/\r?\n/).forEach(raw => {
+      const entry = raw.trim(); if (!entry) return;
+      const low = entry.toLowerCase();
+      let cat = 0, off = parseInt(entry.slice(1), 10);
+      if (isNaN(off) || !/^\s*-?\d+\s*$/.test(entry.slice(1))) return;
+      if (low.indexOf("c991327") >= 0) { cat = 80000; off = 1327; }
+      else if (low.indexOf("s993221") >= 0) { cat = 80000; off = 3221; }
+      else if (low.indexOf("t99961") >= 0) { cat = 30000; off = 961; }
+      else if (low.indexOf("o2599") >= 0 || low.indexOf("o5735") >= 0) cat = 80000;
+      else {
+        const c = low[0];
+        if (c === "h") cat = 10000; else if (c === "d") cat = 20000; else if (c === "c") cat = 30000;
+        else if (c === "t") cat = 40000; else if (c === "b") cat = 50000; else if (c === "o") cat = 60000;
+        else if (c === "s") cat = 70000; else if (c === "m") cat = 90000; else if (c === "r") cat = 880000;
+        else if (c === "a") { if (off < 10000) cat = 80000; else { cat = 180000; off = parseInt(entry.slice(2), 10); } }
+      }
+      if (cat) ids.push(String(cat + off));
+    });
+    return ids;
+  }
+
+  if (/^[\[{]/.test(text)) {
+    const data = JSON.parse(text);
+    const list = Array.isArray(data) ? data : (Array.isArray(data?.owned) ? data.owned : null);
+    if (list) return list.map(String);
+    throw new Error("JSON backup format is not a supported owned-item list.");
+  }
+  const ids = looksTyped(text) ? parseTyped(text) : decodeClothesDate(text);
+  if (!ids.length) throw new Error("No item IDs were found. The file may not be a supported clothes_date export.");
+  return ids;
+};
+
+document.getElementById("pasteBtn").onclick = () => {
+  const t = prompt("Paste your backup text here:"); if (!t) return;
+  document.getElementById("fileInput").onchange({ target: { files: [new File([t], "pasted.json")] } });
+};
+document.getElementById("importBtn").onclick=()=>document.getElementById("fileInput").click();
+document.getElementById("fileInput").onchange=async e=>{
+  const f=e.target.files?.[0];
+  if(!f)return;
+  try{
+    const text=await f.text();
+    if(/^\s*[\[{]/.test(text)){
+      const data=JSON.parse(text);
+      if(data && data.servers && typeof data.servers === "object" && !Array.isArray(data.servers)){
+
+        let n = 0;
+        (window.LN_SERVERS || []).forEach(sv => {
+          const l = data.servers[sv.id];
+          if(Array.isArray(l)) {
+            const clean = sv.id === ownedServerId
+              ? sanitizeOwnedPayload(l, state.items)
+              : persistOwnedIds(l);
+            localStorage.setItem(ownedKey(sv.id), JSON.stringify(clean));
+            n++;
+          }
+        });
+        if(!n) throw new Error("Invalid wardrobe JSON");
+        state.owned = new Set(readOwned(ownedServerId));
+        saveOwned(); renderItems(); renderCloset();
+        alert("Imported wardrobes for " + n + " servers.");
+      }else{
+        const imported = Array.isArray(data) ? data : (Array.isArray(data?.owned) ? data.owned : null);
+        if(!imported) throw new Error("Invalid wardrobe JSON");
+        state.owned=new Set(sanitizeOwnedPayload(imported, state.items));
+        saveOwned();
+        renderItems();
+        renderCloset();
+        alert("Closet imported!");
+      }
+    }else{
+      if(!window.lnDecodeWardrobe) throw new Error("decoder unavailable");
+      const decoded = await window.lnDecodeWardrobe(text);
+      const ids = sanitizeOwnedPayload(decoded, state.items);
+      if(!ids.length) throw new Error("no items");
+      state.owned = new Set(ids);
+      saveOwned();
+      renderItems();
+      renderCloset();
+      alert("Imported "+ids.length+" items for "+(((window.LN_SERVERS||[]).find(s=>s.id===ownedServerId)||{}).label||"")+".");
+    }
+  }catch(err){
+    console.error("Wardrobe import failed:", err);
+    alert("That wardrobe file could not be read.\n\nReason: " + (err && err.message ? err.message : String(err)));
+  }
+  e.target.value="";
+};
+function hideEmptyFilters(){
+  const show = (id, on) => { const el = document.getElementById(id); if(!el) return; const box = el.closest("label") || el; box.style.display = on ? "" : "none"; };
+  const has = (...keys) => state.items.some(i => val(i, ...keys));
+  show("colorFilter", has("maincolor","main color"));
+  show("otherColorFilter", has("othercolor","other color"));
+  show("tertiaryColorFilter", has("tertiary"));
+  [["poseFilter","pose"],["animatedFilter","animated"],["inSuitFilter","inasuit"]].forEach(([id,f]) => show(id, state.items.some(i => /^true$/i.test(String(i[f] || "")))));
+}
+let overlayRows = null, itemsToken = 0, itemsServerId = "";
+function wardrobeServerId(){
+  const list = window.LN_SERVERS || [];
+  try{ let v = localStorage.getItem("lnos.server"); try{ v = JSON.parse(v) }catch(e){}
+       if(list.some(s => s.id === v)) return v; }catch(e){}
+  return list[0] ? list[0].id : "";
+}
+function renderServerBtns(){
+  const cur = wardrobeServerId();
+  document.querySelectorAll(".js-server-btns").forEach(box => {
+    box.innerHTML = (window.LN_SERVERS || []).map(s => `<button type="button" class="chip${s.id === cur ? " active" : ""}" data-sid="${esc(s.id)}">${esc(s.label)}</button>`).join("");
+  });
+}
+function setServerNote(t){ document.querySelectorAll(".js-server-note").forEach(n => { n.textContent = t || ""; }); }
+function setWardrobeServer(id){
+  try{ localStorage.setItem("lnos.server", JSON.stringify(id)); }catch(e){}
+  renderServerBtns();
+  loadItems();
+  loadSuitGallery();
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest(".js-server-btns [data-sid]");
+  if(b && b.dataset.sid !== itemsServerId) setWardrobeServer(b.dataset.sid);
+});
+
+function mergeServerRows(rows, overlay){
+  const ATTRS = ["gorgeous","simple","elegant","lively","mature","cute","sexy","pure","warm","cool"], GR = ["C","B","A","S","SS","SSS"];
+  const ov = new Map(overlay.map(o => [String(o.internal_id || "").trim(), o]));
+
+  const field = (r, ...keys) => {
+  for (const key of keys) {
+    const target = String(key).toLowerCase().replace(/[_\s-]+/g, "");
+    const actualKey = Object.keys(r).find(
+      k => String(k).toLowerCase().replace(/[_\s-]+/g, "") === target
+    );
+
+    if (actualKey !== undefined) {
+      const value = r[actualKey];
+
+      if (
+        value !== undefined &&
+        value !== null &&
+        String(value).trim() !== ""
+      ) {
+        return String(value).trim();
+      }
+    }
+  }
+
+  return "";
+};
+  const headers = rows.length ? Object.keys(rows[0]) : [];
+  const hasHidden = headers.some(k =>
+  ["hidden", "ishidden"].includes(
+    String(k).toLowerCase().replace(/[\s_-]+/g, "")
+  )
+);
+
+  const pick = (...vals) => { for(const v of vals){ const x = String(v == null ? "" : v).trim(); if(x !== "") return x; } return ""; };
+  const slotOf = r => field(r, "slot code", "slot", "slot_code");
+
+  const slotVotes = {}, tagVotes = {}, hist = {}, maxId = {};
+  const vote = (m, k, n) => { const v = m[k] = m[k] || {}; v[n] = (v[n] || 0) + 1; };
+  rows.forEach(r => {
+    const iid = field(r, "id", "internal_id", "internal id", "item id"), o = ov.get(iid), sl = slotOf(r); if(!o || !sl) return;
+    maxId[sl] = Math.max(maxId[sl] || 0, parseInt(iid, 10) || 0);
+    vote(slotVotes, sl, (o.type || "") + "|" + (o.subtype || ""));
+    ["1","2"].forEach(n => { const sid = field(r, "special tag " + n, "special_tag_" + n), nm = String(o["tag" + n] || "").trim(); if(sid && nm) vote(tagVotes, sid, nm); });
+    ATTRS.forEach(a => { const v = parseInt(r[a], 10), g = String(o[a] || "").trim(); if(v > 0 && GR.includes(g)){ const h = hist[sl] = hist[sl] || {}; vote(h, g, v); } });
+  });
+  const best = m => Object.keys(m).sort((a, b) => m[b] - m[a])[0];
+  const slotMap = {}; Object.keys(slotVotes).forEach(sl => { const p = best(slotVotes[sl]).split("|"); slotMap[sl] = { type: p[0], subtype: p[1] }; });
+  const tagMap = {}; Object.keys(tagVotes).forEach(id => { tagMap[id] = best(tagVotes[id]); });
+  const cuts = {};
+  Object.keys(hist).forEach(sl => {
+    const h = hist[sl], letters = GR.filter(g => h[g]);
+    let total = 0; letters.forEach(g => Object.keys(h[g]).forEach(v => { total += h[g][v]; }));
+    if(total < 30) return;
+    const list = [];
+    for(let i = 0; i < letters.length - 1; i++){
+      const lo = h[letters[i]], hi = h[letters[i + 1]];
+      const vals = [...new Set(Object.keys(lo).concat(Object.keys(hi)).map(Number))].sort((a, b) => a - b);
+      const hiTotal = Object.keys(hi).reduce((s, v) => s + hi[v], 0);
+      let loBelow = 0, hiBelow = 0, j = 0, bestScore = -1, bestCut = null;
+      vals.concat([vals[vals.length - 1] + 1]).forEach(c => {
+        while(j < vals.length && vals[j] < c){ loBelow += lo[vals[j]] || 0; hiBelow += hi[vals[j]] || 0; j++; }
+        const sc = loBelow + (hiTotal - hiBelow); if(sc > bestScore){ bestScore = sc; bestCut = c; }
+      });
+      list.push(bestCut);
+    }
+    cuts[sl] = { letters: letters, list: list };
+  });
+  const gradeFor = (sl, v) => { const c = cuts[sl]; if(!c || !(v > 0)) return ""; let i = 0; c.list.forEach(x => { if(v >= x) i++; }); return c.letters[i]; };
+
+  const out = [];
+  rows.forEach(r => {
+    const iid = field(r, "id", "internal_id", "internal id", "item id"); if(!iid) return;
+    const o = ov.get(iid) || null, sl = slotOf(r), idn = parseInt(iid, 10) || 0, sm = slotMap[sl] || {};
+    if (hasHidden) {
+  const hid = field(r, "hidden", "is hidden").toLowerCase();
+
+  if (["1", "true", "yes"].includes(hid)) return;
+} else if (!o) {
+  const m = maxId[sl];
+  if (m !== undefined && !(idn > m)) return;
+}
+const it = Object.assign({}, {
+  maincolor: o && o.maincolor,
+  othercolor: o && o.othercolor,
+  tertiary: o && o.tertiary,
+  animated: o && o.animated,
+  pose: o && o.pose,
+  characteristic: o && o.characteristic,
+
+  internal_id: iid,
+  scorer_id: iid,
+  item_key: `${String(sl).trim()}:${iid}`,
+  name: field(r, "name", "en name", "item name")
+});
+it.type = field(r, "type", "item type", "category type") || sm.type;
+it.subtype = field(r, "subtype", "sub type", "item subtype") || sm.subtype;
+it.rarity = field(r, "rarity", "star", "stars", "rarity stars");
+it.desc = field(r, "description", "desc", "item description");
+
+it.tag1 = pick(
+  field(r, "tag 1 name", "tag1", "tag 1"),
+  tagMap[field(r, "special tag 1", "special_tag_1")]
+);
+
+it.tag2 = pick(
+  field(r, "tag 2 name", "tag2", "tag 2"),
+  tagMap[field(r, "special tag 2", "special_tag_2")]
+);
+
+if (!it.tag1 && it.tag2) {
+  it.tag1 = it.tag2;
+  it.tag2 = "";
+}
+
+it.suit = field(r, "suit", "suit name");
+it.inasuit = field(r, "in suit", "inasuit", "in a suit");
+it.category = field(r, "category", "category / nation", "nation");
+
+ATTRS.forEach(a => {
+  it[a] = pick(
+    field(r, "grade " + a, a + " grade"),
+    gradeFor(sl, parseInt(r[a], 10) || 0)
+  );
+});
+
+it.id = pick(
+  field(r, "site id", "display id"),
+  it.type ? String(it.type).toLowerCase() + (idn % 10000) : "");
+    out.push(it);
+  });
+  return out;
+}
+async function loadItems(){
+  const myToken = ++itemsToken, sid = wardrobeServerId();
+  itemsServerId = sid;
+  renderServerBtns();
+
+  try{
+    if(!overlayRows) overlayRows = await fetchCSV(DATA.items);
+
+    const sv = (window.LN_SERVERS || []).find(s => s.id === sid);
+    let items = null, note = "";
+
+    if(sv){
+      document.getElementById("itemResults").innerHTML =
+        '<div class="loading">Loading items…</div>';
+
+      try{
+        const dataset = await loadServerData(sid);
+
+        if(myToken !== itemsToken) return;
+
+        const clothesKey = Object.keys(dataset.sheets || {})
+          .find(key => key.toLowerCase() === "clothes");
+
+        const rows = clothesKey ? dataset.sheets[clothesKey] : null;
+
+        if(
+  Array.isArray(rows) &&
+  rows.length &&
+  ("ID" in rows[0] || "id" in rows[0]) &&
+  ("Name" in rows[0] || "name" in rows[0])
+){
+          items = mergeServerRows(rows, overlayRows);
+        }else{
+          note = "Server dataset could not be loaded; showing classic Encyclopedia data instead.";
+        }
+
+      }catch(e){
+        console.warn("[Wardrobe] server dataset failed", e);
+        note = "Server dataset could not be loaded; showing classic Encyclopedia data instead.";
+      }
+    }
+
+    if(myToken !== itemsToken) return;
+
+    if(!items) items = overlayRows.map(o => Object.assign({}, o));
+
+    setServerNote(note);
+    ownedServerId = sid;
+    state.owned = new Set(readOwned(sid));
+    state.items = items;
+
+    state.items.forEach((item, i) => {
+      if(!item.id) item.id = `item_${i}`;
+    });
+
+    const exactOrder = [
+      'hair', 'dress', 'coat', 'top', 'bottom',
+      'hosiery', 'shoes', 'makeup', 'accessory', 'soul'
+    ];
+
+    state.items.sort((a, b) => {
+      const aIndex = exactOrder.indexOf(
+        (a.type || a.subtype || '').toLowerCase().trim()
+      );
+
+      const bIndex = exactOrder.indexOf(
+        (b.type || b.subtype || '').toLowerCase().trim()
+      );
+
+      return (aIndex === -1 ? 999 : aIndex) -
+             (bIndex === -1 ? 999 : bIndex);
+    });
+
+    state.filtered = [...state.items];
+
+    initItemFilters();
+    hideEmptyFilters();
+    renderItems();
+    renderCloset();
+    updateOwnedUI();
+
+    document.getElementById("statItems").textContent =
+      state.items.length.toLocaleString();
+
+    status(
+      "Wardrobe loaded ✓ • " +
+      state.items.length.toLocaleString() +
+      " items" +
+      (sv ? ` (${sv.label})` : "")
+    );
+
+  }catch(e){
+    console.error(e);
+    document.getElementById("itemResults").innerHTML =
+      '<div class="loading">Could not load the wardrobe sheet.</div>';
+
+    status("Wardrobe sheet unavailable");
+  }
+}
+function status(s){document.getElementById("dataStatus").textContent=s}
+
+function loadBreakdowns(){
+  fetchCSV(DATA.breakdowns).then(rows=>{state.breakdowns=rows.filter(r=>val(r,"suit name","name"));document.getElementById("statSuits").textContent=state.breakdowns.length.toLocaleString();renderBreakdowns()})
+  .catch(()=>document.getElementById("suitResults").innerHTML='<div class="loading">Could not load breakdown data.</div>')
+}
+function renderBreakdowns(){
+  const q=(document.getElementById("suitSearch")?.value||"").toLowerCase();
+  const rows=state.breakdowns.map((s,i)=>({s,i})).filter(x=>val(x.s,"suit name","name").toLowerCase().includes(q));
+  document.getElementById("suitResults").innerHTML=rows.length?rows.map(x=>`<article class="suit" data-suit="${x.i}"><button class="suit-head" type="button" aria-expanded="false"><span>${esc(val(x.s,"suit name","name"))}</span><span>⌄</span></button><div class="suit-body"></div></article>`).join(""):'<div class="loading">No suits found.</div>';
+  document.querySelectorAll(".suit").forEach(el=>el.querySelector(".suit-head").onclick=()=>toggleSuit(el,Number(el.dataset.suit)));
+}
+function toggleSuit(el, i) {
+  const body = el.querySelector(".suit-body");
+  if (el.classList.contains("open")) {
+    el.classList.remove("open");
+    el.querySelector(".suit-head")?.setAttribute("aria-expanded", "false");
+    return;
+  }
+  el.classList.add("open");
+  el.querySelector(".suit-head")?.setAttribute("aria-expanded", "true");
+  if (body.dataset.loaded) return;
+  body.dataset.loaded = "1";
+
+  const s = state.breakdowns[i];
+  const suitName = val(s, "suit name", "name").trim();
+  const ids = val(s, "item ids").split(",").map(x => x.trim()).filter(Boolean);
+
+  if (!ids.length) {
+    body.innerHTML = '<span style="color:var(--muted)">No images available.</span>';
+    return;
+  }
+
+  const itemUrls = new Array(ids.length).fill(PLACEHOLDER);
+
+  ids.forEach((rawId, j) => {
+    const cleanId = rawId.trim();
+    if (!cleanId) return;
+
+    let baseId = cleanId;
+    if (suitName && cleanId.startsWith(`${suitName}-`)) {
+      baseId = cleanId.slice(suitName.length + 1);
+    } else if (cleanId.includes("-")) {
+      baseId = cleanId.split("-").pop();
+    }
+
+    const primaryUrl = cleanId.includes("-")
+      ? IMAGE.breakdown("", cleanId)
+      : IMAGE.breakdown(suitName, baseId);
+
+    const plainUrl = IMAGE.breakdown("", baseId);
+
+    itemUrls[j] = primaryUrl;
+
+    const piece = document.createElement("div");
+    piece.className = "suit-piece";
+
+    const img = document.createElement("img");
+    img.loading = "lazy";
+    img.alt = cleanId;
+    img.dataset.stage = "primary";
+    img.dataset.index = j;
+    img.src = primaryUrl;
+
+    img.addEventListener("error", function () {
+      if (this.dataset.stage === "primary") {
+        this.dataset.stage = "plain";
+        this.src = plainUrl;
+        itemUrls[j] = plainUrl;
+        return;
+      }
+      this.style.opacity = ".12";
+      this.title = `Image not found: ${cleanId}`;
+      this.src = PLACEHOLDER;
+      itemUrls[j] = PLACEHOLDER;
+    });
+
+    img.addEventListener("click", (event) => {
+      event.stopPropagation();
+      openGallery(itemUrls, Number(img.dataset.index), suitName);
+    });
+
+    piece.appendChild(img);
+    body.appendChild(piece);
+  });
+}
+function openGallery(images, index, title) {
+  let i = index;
+  const render = () => {
+    document.getElementById("modal").innerHTML = `
+      <div class="modal-head">
+        <h3>${esc(title || "Suit breakdown")}</h3>
+        <button class="close" onclick="closeModal()" aria-label="Close gallery">×</button>
+      </div>
+      <div class="breakdown-lightbox">
+        <button class="gallery-arrow left" id="galleryPrev" type="button" aria-label="Previous item">‹</button>
+        <img src="${esc(images[i])}" alt="${esc(title || "Suit item")}" onerror="this.style.opacity='.35'">
+        <button class="gallery-arrow right" id="galleryNext" type="button" aria-label="Next item">›</button>
+      </div>
+      <div class="source-note gallery-counter">Item ${i + 1} of ${images.length}</div>
+    `;
+    document.getElementById("galleryPrev").onclick = () => {
+      i = (i - 1 + images.length) % images.length;
+      render();
+    };
+    document.getElementById("galleryNext").onclick = () => {
+      i = (i + 1) % images.length;
+      render();
+    };
+    openModal();
+  };
+  render();
+}
+document.getElementById("suitSearch").addEventListener("input",renderBreakdowns);document.getElementById("expandAllSuits").onclick=()=>document.querySelectorAll(".suit").forEach(el=>{if(!el.classList.contains("open"))toggleSuit(el,Number(el.dataset.suit))});document.getElementById("collapseAllSuits").onclick=()=>document.querySelectorAll(".suit.open").forEach(el=>{el.classList.remove("open");el.querySelector(".suit-head")?.setAttribute("aria-expanded","false")});
+
+const MODELABELS = [
+  "Simple",
+  "With a Twist",
+  "Series",
+  "Cosplay!",
+  "Colors",
+  "Rarity",
+  "Rarity Combo",
+  "Nation",
+  "Nation Nation",
+  "Attribute",
+  "Nation Tag",
+  "Tag Attribute",
+  "Special",
+  "Love Nikki Competition",
+  "Style Squad Previous Themes"
+];
+
+const themeModeSelect =
+  document.getElementById("themeModeSelect");
+
+themeModeSelect.innerHTML = MODELABELS.map(mode => `
+  <option value="${esc(mode)}">
+    ${esc(mode)}
+  </option>
+`).join("");
+
+themeModeSelect.value = state.themeMode || "Simple";
+
+themeModeSelect.addEventListener("change", event => {
+  state.themeMode = event.target.value;
+});
+function pick(a){return a&&a.length?a[Math.floor(Math.random()*a.length)]:"—"}
+function generateTheme() {
+  const t = state.themes;
+  const m = state.themeMode;
+
+  const c = t.Categories;
+  const ro = t.Roles;
+  const tw = t.Twists;
+  const ch = t.Characters;
+  const co = t.Colors;
+  const ra = t.Rarity;
+  const na = t.Nations;
+  const at = t.Attribute;
+  const ta = t.Tags;
+  const sp = t["Special Themes"];
+  const co2 = t["Love Nikki Competition Themes"];
+  const sspt = t["Style Squad Previous Themes"];
+
+  let r = "No theme data loaded.";
+
+  if (m === "Simple") {
+    r = [pick(c), pick(ro)]
+      .filter(Boolean)
+      .join(" • ");
+  }
+
+  else if (m === "With a Twist") {
+    r = [pick(c), pick(ro), pick(tw)]
+      .filter(Boolean)
+      .join(" • ");
+  }
+
+  else if (m === "Series") {
+    r = [
+      pick(c),
+      pick(ro),
+      pick(ro),
+      "Queen/King"
+    ]
+      .filter(Boolean)
+      .join(" • ");
+  }
+
+  else if (m === "Cosplay!") {
+    r = [pick(ch), pick(tw)]
+      .filter(Boolean)
+      .join(" • ");
+  }
+
+  else if (m === "Colors") {
+    r = pick(co);
+  }
+
+  else if (m === "Rarity") {
+    r = pick(ra);
+  }
+
+  else if (m === "Rarity Combo") {
+    r = [pick(ra), pick(ra)]
+      .filter(Boolean)
+      .join(" + ");
+  }
+
+  else if (m === "Nation") {
+    r = [pick(na), pick(c), pick(ro)]
+      .filter(Boolean)
+      .join(" • ");
+  }
+
+  else if (m === "Nation Nation") {
+    r = [pick(na), pick(na)]
+      .filter(Boolean)
+      .join(" • ");
+  }
+
+  else if (m === "Attribute") {
+    r = pick(at);
+  }
+
+  else if (m === "Nation Tag") {
+    r = [pick(na), pick(ta)]
+      .filter(Boolean)
+      .join(" • ");
+  }
+
+  else if (m === "Tag Attribute") {
+    r = [pick(ta), pick(at)]
+      .filter(Boolean)
+      .join(" • ");
+  }
+
+  else if (m === "Special") {
+    r = pick(sp);
+  }
+
+  else if (m === "Love Nikki Competition") {
+    r = pick(co2);
+  }
+
+  else if (m === "Style Squad Previous Themes") {
+    r = pick(sspt);
+  }
+
+  document.getElementById("themeText").textContent =
+    r || "No theme data available.";
+
+  applyThemeVibe();
+}
+document.getElementById("generateBtn").onclick=generateTheme;
+function applyThemeVibe(){
+  const colors=["#62d5ff","#c399ff","#ff73b9","#ff9671","#2ca58d"];
+  const c=colors[Math.floor(Math.random()*colors.length)];
+  document.getElementById("themeText").style.color=c;
+  document.getElementById("themeText").style.textShadow="0 2px 10px rgba(0,0,0,.05)";
+}
+async function loadThemes(){
+  try{
+    const rows=await fetchCSV(DATA.themes),keys=["Categories","Roles","Twists","Characters","Colors","Rarity","Nations","Attribute","Tags","Special Themes","Love Nikki Competition Themes","Style Squad Previous Themes"];
+    state.themes=Object.fromEntries(keys.map(k=>[k,[]]));
+    rows.forEach(r=>keys.forEach(k=>{const v=val(r,k.toLowerCase(),k);if(v)state.themes[k].push(v)}));
+  }catch(e){console.warn("Theme sheet unavailable",e)}
+}
+
+document.getElementById("infoBtn").onclick=()=>{document.getElementById("modal").innerHTML=`<div class="modal-head"><h3>About this Website</h3><button class="close" onclick="closeModal()">×</button></div>
+<p>Stylist Encyclopedia is an info catalog of wardrobe items from the game.</p>
+<div class="info-grid"><div class="info"><b>Inspirations</b><a href="https://lovenikki.miraheze.org/wiki/Love_Nikki-Dress_UP_Queen!_Wiki">LN Wiki</a>, <a href="https://seal100x.github.io/nikkiup2u3">Seal</a>, <a href="https://docs.google.com/spreadsheets/d/1OhAgfzk0pCY9TG5PDPaSFjnv7ZHevxxJtlvfKm16ykg/edit?gid=602775022#gid=602775022">Ultimate LN Style Search Sheet</a>, and <a href="ln.nikkis.info">Nikki's Info</a></div><div class="info"><b>Features</b>Filled with stats, rarity, color, etc. (data and images to be placed later). Search and filter by type, rarity , nation, color, and tags</div><div class="info"><b>Credits/Helpers/Testers (Feedback Giver)</b>danc (@danc12321) for crafting data (unused now). mikachuu (@mikachuu#0493) provided info for missing items up to Daybreak Blade suit, lynndeeznuts (@LynnD#6271) provided info for items on JP server, krichur (@krichur) and Viv (@vivly) for the data of the colors. Crescendont (@crescendont) for the input code used for typing extra items in Outfit Scorer (See the "Manual Wardrobe Input" part <a href="https://github.com/crescendont/ln-scoring-algorithm-updated/tree/main">here!</a> Try her scoring tool too!), Hoà Nè (@hoanemn) for helping me with the scoring, Lydia (@Lydia#0675), Pearl (@Ederne#4620), Viv (@vivly), mikachuu (@mikachuu#0493), Sinthu (FB)</div><div class="info"><b>Contact</b>Manami (@manami_naomi at Discord, u/OkTumbleweed8362 at Reddit, Margielyn Pascua (Main FB)/Manami Naomi (My Page) at Facebook, ramunesakura.ln at Instagram, @ramunesakura4 at Tiktok)</div></div>`;openModal()};
+
+function getTrackTitle(track) {
+  return val(track, "music name", "music_name", "name", "title", "track name") || "Untitled Track";
+}
+
+function getTrackFilename(track) {
+  return val(track, "filename", "file name", "id", "track_id", "url", "link", "audio");
+}
+
+function getAudioUrl(track) {
+  const directLink = val(track, "url", "link", "audio");
+  if (directLink && directLink.startsWith("http")) return directLink;
+
+  const file = getTrackFilename(track);
+  if (!file) return "";
+
+  const cleanFile = file.replace(/\.mp3$/i, "").trim();
+  return `https://raw.githubusercontent.com/V1si0n-LNpr3D1cf0r/mn-dump-music/main/${encodeURIComponent(cleanFile)}.mp3`;
+}
+
+function loadMusic() {
+  fetchCSV(DATA.music).then(rows => {
+    state.music = rows;
+    state.musicFiltered = [...state.music];
+
+    const types = state.music.map(r => val(r, "type", "category", "album"));
+    populateSelect("musicFilter", types, "All Music Types");
+
+    renderMusic();
+  }).catch(err => {
+    console.error(err);
+    document.getElementById("musicResults").innerHTML = '<div class="loading">Could not load music data.</div>';
+  });
+}
+
+function filterMusic() {
+  const q = document.getElementById("musicSearch")?.value.toLowerCase().trim() || "";
+  const type = document.getElementById("musicFilter")?.value || "";
+
+  state.musicPage = 1;
+  state.musicFiltered = state.music.filter(r => {
+    const name = getTrackTitle(r).toLowerCase();
+    const filename = getTrackFilename(r).toLowerCase();
+    const trackType = val(r, "type", "category", "album");
+    return (!q || name.includes(q) || filename.includes(q)) && (!type || trackType === type);
+  });
+
+  renderMusic();
+}
+
+document.getElementById("musicSearch")?.addEventListener("input", filterMusic);
+document.getElementById("musicFilter")?.addEventListener("change", filterMusic);
+
+function renderMusic() {
+  const total = state.musicFiltered.length;
+  const pages = Math.max(1, Math.ceil(total / 24));
+  state.musicPage = Math.min(state.musicPage, pages);
+
+  const start = (state.musicPage - 1) * 24;
+  const rows = state.musicFiltered.slice(start, start + 24);
+  const container = document.getElementById("musicResults");
+
+  if (!rows.length) {
+    container.className = "";
+    container.innerHTML = '<div class="loading">No music tracks found.</div>';
+    renderPagination("musicPagination", 0, 1, () => {});
+    return;
+  }
+
+  container.className = "music-grid";
+  container.innerHTML = rows.map(track => {
+    const title = getTrackTitle(track);
+    const filename = getTrackFilename(track);
+    const type = val(track, "type", "category", "album") || "BGM Track";
+    const audioUrl = getAudioUrl(track);
+
+    return `
+      <article class="music-card">
+        <div class="music-card-head">
+          <div class="music-disc">♬</div>
+          <div class="music-meta">
+            <b title="${esc(title)}">${esc(title)}</b>
+          </div>
+        </div>
+        ${audioUrl ? `
+          <audio controls class="music-audio-player" preload="none">
+            <source src="${esc(audioUrl)}" type="audio/mpeg">
+          </audio>
+          <div class="music-actions">
+            </a>
+          </div>
+        ` : `<small style="color:var(--muted)">Audio link unavailable</small>`}
+      </article>
+    `;
+  }).join("");
+
+  renderPagination("musicPagination", pages, state.musicPage, p => {
+    state.musicPage = p;
+    renderMusic();
+  });
+}
+
+let suitGalleryState = {
+  images: [],
+  index: 0,
+  currentSuit: null,
+  selectedVariant: "default"
+};
+
+let SUIT_GALLERY_DAT_CACHE = null;
+let SUIT_GALLERY_IMAGE_ROWS_CACHE = null;
+
+async function loadSuitGalleryDat() {
+  if (SUIT_GALLERY_DAT_CACHE) return SUIT_GALLERY_DAT_CACHE;
+
+  const response = await fetch(SUIT_GALLERY_DAT_URL, { cache: "default" });
+  if (!response.ok) {
+    throw new Error("Could not load suit_gallery.dat: HTTP " + response.status);
+  }
+
+  const packed = new Uint8Array(await response.arrayBuffer());
+  if (
+    packed.length < 4 ||
+    packed[0] !== 0x53 ||
+    packed[1] !== 0x45 ||
+    packed[2] !== 0x31
+  ) {
+    throw new Error("Invalid Suit Gallery DAT file.");
+  }
+
+  if (typeof DecompressionStream === "undefined") {
+    throw new Error("GZIP decompression is not supported in this browser.");
+  }
+
+  const key = new TextEncoder().encode("StylistEncyclopedia-Offline-v1");
+  const compressed = new Uint8Array(packed.length - 3);
+
+  for (let i = 3; i < packed.length; i++) {
+    compressed[i - 3] = packed[i] ^ key[(i - 3) % key.length];
+  }
+
+  const stream = new Blob([compressed])
+    .stream()
+    .pipeThrough(new DecompressionStream("gzip"));
+
+  const jsonText = await new Response(stream).text();
+  const data = JSON.parse(jsonText);
+
+  if (
+    data.format !== "stylist-encyclopedia-suit-gallery" ||
+    !data.servers ||
+    typeof data.servers !== "object"
+  ) {
+    throw new Error("Suit Gallery DAT has an unsupported structure.");
+  }
+
+  SUIT_GALLERY_DAT_CACHE = data;
+  return data;
+}
+
+function normalizeSuitGalleryName(value) {
+  return String(value || "")
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+
+function suitGalleryThumbUrl(suit) {
+  const id = String(suit.suit_id || "").trim();
+  if (!id) return PLACEHOLDER;
+
+  return SUIT_GALLERY_DATA.thumbBase +
+    encodeURIComponent(id + ".png");
+}
+
+async function getSuitGalleryHiddenItemIds(serverId) {
+  const dataset = await loadServerData(serverId);
+  const rows = dataset.sheets?.Clothes || [];
+
+  const hiddenIds = new Set();
+
+  for (const row of rows) {
+    const hidden = String(row.Hidden ?? "")
+      .trim()
+      .toLowerCase();
+
+    if (["1", "true", "yes"].includes(hidden)) {
+      hiddenIds.add(String(row.ID).trim());
+    }
+  }
+
+  return hiddenIds;
+}
+
+function suitGalleryHasHiddenClothes(suit, hiddenItemIds) {
+  const clothes = suit?.achievement?.clothes;
+
+  if (!clothes || typeof clothes !== "object") {
+    return false;
+  }
+
+  return Object.values(clothes).some(id =>
+    hiddenItemIds.has(String(id).trim())
+  );
+}
+
+function suitGalleryIsHidden(suit, hiddenSuitNames) {
+  return hiddenSuitNames.has(
+    String(suit.name || "")
+      .normalize("NFKC")
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .trim()
+  );
+}
+
+function suitGalleryImageUrls(suit) {
+  const raw = String(suit.filenameCode || "").trim();
+  const thumb = suitGalleryThumbUrl(suit);
+
+  const filenames = raw
+    .split(/[,;\n]/)
+    .map(value => value.trim())
+    .filter(Boolean);
+
+  if (!filenames.length) return [thumb];
+
+  return filenames.map(filename => {
+    const withExt = /\.png$/i.test(filename) ? filename : filename + ".png";
+    return SUIT_GALLERY_DATA.suitImageBase + encodeURIComponent(withExt);
+  });
+}
+
+function openSuitGalleryModal(suit, pieceImages) {
+  suitGalleryState.currentSuit = suit;
+  suitGalleryState.images = pieceImages && pieceImages.length
+    ? pieceImages
+    : [suitGalleryThumbUrl(suit)];
+  suitGalleryState.index = 0;
+  suitGalleryState.selectedVariant = "default";
+
+  renderSuitGalleryModalContent();
+  openModal();
+}
+
+function getSuitGalleryCurrentItems() {
+  const suit = suitGalleryState.currentSuit;
+  if (!suit) return [];
+
+  if (suitGalleryState.selectedVariant === "default") {
+    return (suit.item_ids || []).map(id => Number(id)).filter(Number.isFinite);
+  }
+
+  const variant = (suit.variants || []).find(
+    entry => String(entry.variant_key) === String(suitGalleryState.selectedVariant)
+  );
+
+  return variant
+    ? (variant.item_ids || []).map(id => Number(id)).filter(Number.isFinite)
+    : [];
+}
+
+function findSuitGalleryWardrobeItem(itemId) {
+  const target = String(itemId);
+  return state.items.find(item => {
+    const keys = [
+      item.internal_id,
+      item.scorer_id,
+      item.id
+    ].filter(value => value !== undefined && value !== null && value !== "");
+    return keys.some(value => String(value) === target);
+  }) || null;
+}
+
+function suitGalleryItemImage(item) {
+  if (!item) return PLACEHOLDER;
+  const iconId = getIconId(item);
+  const iconUrl = iconId ? IMAGE.icon(iconId) : PLACEHOLDER;
+  return iconUrl && iconUrl !== PLACEHOLDER ? iconUrl : IMAGE.item(item);
+}
+
+function renderSuitGalleryModalContent() {
+  const suit = suitGalleryState.currentSuit;
+  if (!suit) return;
+
+  const total = suitGalleryState.images.length;
+  const index = suitGalleryState.index;
+  const imageUrl = suitGalleryState.images[index] || suitGalleryThumbUrl(suit);
+  const thumbUrl = suitGalleryThumbUrl(suit);
+  const hasMultipleImages = total > 1;
+  const variants = suit.variants || [];
+  const currentItems = getSuitGalleryCurrentItems();
+
+  const variantOptions = [
+    `<option value="default">All items</option>`,
+    ...variants.map(variant => {
+      const label = `Variant ${variant.variant_key}`;
+      const metadata = variant.metadata || {};
+      const details = [
+        metadata.convert ? "Recolor" : "",
+        metadata.prosthesis ? "Other items" : ""
+      ].filter(Boolean);
+      return `<option value="${esc(variant.variant_key)}">${esc(label + (details.length ? " · " + details.join(" · ") : ""))}</option>`;
+    })
+  ].join("");
+
+  const itemRows = currentItems.map(itemId => {
+    const item = findSuitGalleryWardrobeItem(itemId);
+    const name = item ? (val(item, "name") || "Unknown Item") : "Unavailable item";
+    const type = item ? (val(item, "subtype") || val(item, "type") || "Item") : "Not in current wardrobe data";
+    const number = itemNo(item);
+    const itemMeta = item
+      ? `${type} · ${number !== null ? `No.${number} · ` : ""}${item.rarity || "0"}♥`
+      : type;
+    const owned = item ? isOwned(item) : false;
+    const iconUrl = suitGalleryItemImage(item);
+
+    return `
+      <div class="suit-gallery-item-row ${owned ? "owned" : ""}">
+        <img
+          src="${esc(iconUrl)}"
+          alt="${esc(name)}"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='${PLACEHOLDER}'"
+        >
+        <div class="suit-gallery-item-meta">
+          <b>${esc(name)}</b>
+          <small>${esc(itemMeta)}</small>
+        </div>
+        ${item ? `
+          <button
+            type="button"
+            class="suit-gallery-own-btn ${owned ? "is-owned" : ""}"
+            data-suit-own="${esc(item.internal_id || item.scorer_id || item.id)}"
+            aria-pressed="${owned ? "true" : "false"}"
+          >${owned ? "✓ Owned" : "Not owned"}</button>
+        ` : `<span class="suit-gallery-missing">Unavailable</span>`}
+      </div>
+    `;
+  }).join("");
+
+  const ownedCount = currentItems.reduce((count, id) => {
+    const item = findSuitGalleryWardrobeItem(id);
+    return count + (item && isOwned(item) ? 1 : 0);
+  }, 0);
+
+  const htmlContent = `
+    <div class="modal-head">
+      <div>
+        <h3 style="font-family:'DM Serif Display',serif;font-size:25px;color:var(--ink);margin:0;">
+          ${esc(suit.name)}
+        </h3>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+  <button
+    class="close"
+    onclick="closeModal()"
+    aria-label="Close Suit Gallery"
+  >×</button>
+</div>
+    </div>
+
+    <div class="suit-gallery-detail-grid">
+      <div class="suit-gallery-detail-preview">
+        <div class="suit-gallery-preview">
+          ${hasMultipleImages ? `
+            <button
+              class="suit-gallery-arrow left"
+              type="button"
+              onclick="suitGalleryPrevImage()"
+              aria-label="Previous suit image"
+            >‹</button>
+          ` : ""}
+          <img
+            src="${esc(imageUrl)}"
+            data-fallback="${esc(thumbUrl)}"
+            loading="lazy"
+            alt="${esc(suit.name)}"
+            onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.onerror=null;this.src='${PLACEHOLDER}';}"
+          >
+          ${hasMultipleImages ? `
+            <button
+              class="suit-gallery-arrow right"
+              type="button"
+              onclick="suitGalleryNextImage()"
+              aria-label="Next suit image"
+            >›</button>
+          ` : ""}
+        </div>
+        <div class="suit-gallery-modal-caption">
+          <div class="suit-title">${esc(suit.name)}</div>
+          ${hasMultipleImages ? `<div class="suit-gallery-counter">Preview ${index + 1} of ${total}</div>` : ""}
+          ${!suit.filenameCode ? `<div class="source-note"></div>` : ""}
+        </div>
+      </div>
+
+      <div class="suit-gallery-checklist">
+        <div class="suit-gallery-checklist-head">
+          <div>
+            <h4>Suit items</h4>
+            <small>${ownedCount} / ${currentItems.length} owned</small>
+          </div>
+          <select
+            class="field"
+            id="suitGalleryVariantSelect"
+            aria-label="Suit version"
+            ${variants.length ? "" : "disabled"}
+          >${variantOptions}</select>
+        </div>
+        <div class="suit-gallery-item-list">
+          ${itemRows || `<div class="loading">No item IDs are listed for this version.</div>`}
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("modal").innerHTML = htmlContent;
+
+  const variantSelect = document.getElementById("suitGalleryVariantSelect");
+  if (variantSelect) {
+    variantSelect.value = suitGalleryState.selectedVariant;
+    variantSelect.addEventListener("change", () => {
+      suitGalleryState.selectedVariant = variantSelect.value;
+      renderSuitGalleryModalContent();
+    });
+  }
+
+  document.querySelectorAll("#modal [data-suit-own]").forEach(button => {
+    button.addEventListener("click", () => {
+      const key = String(button.dataset.suitOwn || "");
+      const item = state.items.find(candidate =>
+        String(candidate.internal_id || candidate.scorer_id || candidate.id || "") === key
+      );
+      if (!item) return;
+      toggleOwned(item);
+      renderSuitGalleryModalContent();
+    });
+  });
+
+}
+
+function suitGalleryNextImage() {
+  if (!suitGalleryState.images.length) return;
+  suitGalleryState.index = (suitGalleryState.index + 1) % suitGalleryState.images.length;
+  const modal = document.getElementById("modal");
+  const img = modal.querySelector(".suit-gallery-detail-preview img");
+  const counter = modal.querySelector(".suit-gallery-counter");
+  if (img) {
+    img.src = suitGalleryState.images[suitGalleryState.index];
+    img.dataset.fallback = suitGalleryThumbUrl(suitGalleryState.currentSuit);
+  }
+  if (counter) counter.textContent = `Preview ${suitGalleryState.index + 1} of ${suitGalleryState.images.length}`;
+}
+
+function suitGalleryPrevImage() {
+  if (!suitGalleryState.images.length) return;
+  suitGalleryState.index = (suitGalleryState.index - 1 + suitGalleryState.images.length) % suitGalleryState.images.length;
+  const modal = document.getElementById("modal");
+  const img = modal.querySelector(".suit-gallery-detail-preview img");
+  const counter = modal.querySelector(".suit-gallery-counter");
+  if (img) {
+    img.src = suitGalleryState.images[suitGalleryState.index];
+    img.dataset.fallback = suitGalleryThumbUrl(suitGalleryState.currentSuit);
+  }
+  if (counter) counter.textContent = `Preview ${suitGalleryState.index + 1} of ${suitGalleryState.images.length}`;
+}
+
+async function loadSuitGallery() {
+  const requestToken = (loadSuitGallery.requestToken = (loadSuitGallery.requestToken || 0) + 1);
+  const serverId = wardrobeServerId();
+
+  try {
+    const [rows, suitDat, hiddenItemIds] = await Promise.all([
+      fetchCSV(SUIT_GALLERY_DATA.sheet),
+      loadSuitGalleryDat(),
+      getSuitGalleryHiddenItemIds(serverId)
+    ]);
+
+    if (requestToken !== loadSuitGallery.requestToken) return;
+
+    const serverData = suitDat.servers && suitDat.servers[serverId];
+
+    if (!serverData || !Array.isArray(serverData.suits)) {
+      throw new Error(`Suit data for server "${serverId}" is not available in suit_gallery.dat.`);
+    }
+
+    const imageById = new Map();
+
+    rows.forEach(row => {
+      const id = String(
+        val(row, "suit thumbnail", "thumbnail", "thumbnail code") ?? ""
+      ).trim();
+
+      if (!id || imageById.has(id)) return;
+
+      imageById.set(id, {
+        filenameCode: val(row, "filename", "file", "full suit image", "image filename"),
+        category: val(row, "category", "nation", "genre"),
+        obtain: val(row, "obtain", "how to obtain", "obtain method", "source"),
+      });
+    });
+
+    const suits = [...serverData.suits]
+      .reverse()
+      .filter(source => !suitGalleryHasHiddenClothes(source, hiddenItemIds))
+      .map(source => {
+        const suitId = String(source.suit_id || "").trim();
+        const imageInfo = imageById.get(suitId) || {};
+
+        return {
+  suit_id: source.suit_id,
+  name: source.name || "Unknown Suit",
+  item_ids: source.item_ids || [],
+  item_sources: source.item_sources || {},
+  variants: source.variants || [],
+  achievement: source.achievement || {},
+  thumbnailCode: suitId,
+  filenameCode: imageInfo.filenameCode || "",
+  category: String(imageInfo.category || source.achievement?.genre || "").trim(),
+  obtain: String(imageInfo.obtain || "").trim()
+};
+      });
+
+    state.suitGallery.suits = suits;
+    state.suitGallery.filtered = suits.slice();
+    state.suitGallery.server = serverId;
+    state.suitGallery.loaded = true;
+
+    populateSuitGalleryFilters();
+    renderSuitGallery();
+  } catch (e) {
+    if (requestToken !== loadSuitGallery.requestToken) return;
+
+    console.error("Suit gallery load error:", e);
+    state.suitGallery.suits = [];
+    state.suitGallery.filtered = [];
+    state.suitGallery.loaded = false;
+
+    const container = document.getElementById("suitGalleryResults");
+
+    if (container) {
+      container.innerHTML =
+        `<div class="loading">Could not load Suit Gallery data. ${esc(e.message || "")}</div>`;
+    }
+  }
+}
+
+function populateSuitGalleryFilters() {
+  const categorySelect = document.getElementById('suitGalleryCategory');
+  const obtainSelect = document.getElementById('suitGalleryObtain');
+  if (!categorySelect || !obtainSelect) return;
+  const previousCategory = categorySelect.value;
+  const previousObtain = obtainSelect.value;
+  const obtains = [...new Set(state.suitGallery.suits.map(s => String(s.obtain || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+
+  obtainSelect.innerHTML = '<option value="">All obtain methods</option>' + obtains.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+  categorySelect.value = previousCategory;
+  if (obtains.includes(previousObtain)) obtainSelect.value = previousObtain;
+}
+
+function filterSuitGallery() {
+  applySuitGalleryFilters(false);
+}
+
+function applySuitGalleryFilters(keepPage) {
+  const q = (document.getElementById('suitGallerySearch').value || '')
+    .toLowerCase()
+    .trim();
+
+  const category = document.getElementById('suitGalleryCategory').value;
+  const obtain = document.getElementById('suitGalleryObtain').value;
+  const ownership = (document.getElementById('suitGalleryOwnership') || {}).value || '';
+  const sort = (document.getElementById('suitGallerySort') || {}).value || '';
+
+  if (!keepPage) state.suitGallery.page = 1;
+
+  const progress = new Map();
+  const progOf = s => {
+    if (!progress.has(s)) progress.set(s, suitProgress(s));
+    return progress.get(s);
+  };
+
+  let list = state.suitGallery.suits.filter(s => {
+    const searchText = [s.name, s.category, s.obtain].join(' ').toLowerCase();
+    const matchesSearch = !q || searchText.includes(q);
+    const matchesCategory = !category || String(Number(String(s.category ?? '').trim())) === String(Number(category));
+    const matchesObtain = !obtain || String(s.obtain || '').trim() === obtain;
+
+    let matchesOwnership = true;
+    if (ownership) {
+      const p = progOf(s);
+      if (!p.total) matchesOwnership = false;
+      else if (ownership === 'complete') matchesOwnership = p.owned === p.total;
+      else if (ownership === 'incomplete') matchesOwnership = p.owned < p.total;
+      else if (ownership === 'progress') matchesOwnership = p.owned > 0 && p.owned < p.total;
+      else if (ownership === 'none') matchesOwnership = p.owned === 0;
+    }
+
+    return matchesSearch && matchesCategory && matchesObtain && matchesOwnership;
+  });
+
+  if (sort === 'closest') {
+    list = list
+      .filter(s => { const p = progOf(s); return p.total && p.owned < p.total; })
+      .sort((a, b) => {
+        const pa = progOf(a), pb = progOf(b);
+        const ma = pa.total - pa.owned, mb = pb.total - pb.owned;
+        if ((pa.owned === 0) !== (pb.owned === 0)) return pa.owned === 0 ? 1 : -1;
+        return ma - mb || pb.owned - pa.owned;
+      });
+  } else if (sort === 'progress') {
+    list = list.slice().sort((a, b) => progOf(b).pct - progOf(a).pct || progOf(b).owned - progOf(a).owned);
+  } else if (sort === 'name') {
+    list = list.slice().sort((a, b) => String(a.name).localeCompare(String(b.name)));
+  }
+
+  state.suitGallery.filtered = list;
+  renderSuitGallery();
+}
+
+function refreshSuitGalleryProgress() {
+  if (!state.suitGallery || !state.suitGallery.loaded) return;
+  if (!document.getElementById('suitGalleryResults')) return;
+  applySuitGalleryFilters(true);
+}
+
+let _suitItemIndex = null, _suitItemIndexRef = null, _suitItemIndexLen = -1;
+function suitItemIndex() {
+  if (_suitItemIndex && _suitItemIndexRef === state.items && _suitItemIndexLen === state.items.length) return _suitItemIndex;
+  const map = new Map();
+  state.items.forEach(item => {
+    [item.internal_id, item.scorer_id, item.id].forEach(v => {
+      if (v === undefined || v === null || v === "") return;
+      const k = String(v);
+      if (!map.has(k)) map.set(k, item);
+    });
+  });
+  _suitItemIndex = map; _suitItemIndexRef = state.items; _suitItemIndexLen = state.items.length;
+  return map;
+}
+
+function suitProgress(suit) {
+  const index = suitItemIndex();
+  const seen = new Set();
+  let owned = 0, total = 0;
+  const missing = [];
+  (suit.item_ids || []).forEach(rawId => {
+    const item = index.get(String(rawId));
+    if (!item) return;
+    const key = String(item.internal_id || item.id);
+    if (seen.has(key)) return;
+    seen.add(key);
+    total++;
+    if (isOwned(item)) owned++; else missing.push(item);
+  });
+  return { owned, total, missing, pct: total ? owned / total : 0 };
+}
+
+function renderSuitGallery() {
+  const total = state.suitGallery.filtered.length;
+  const allTotal = state.suitGallery.suits.length;
+  const perPage = state.suitGallery.perPage;
+  const pages = Math.max(1, Math.ceil(total / perPage));
+
+  state.suitGallery.page = Math.min(state.suitGallery.page, pages);
+
+  const counter = document.getElementById('suitGalleryCounter');
+  if (counter) {
+    counter.textContent = `Showing ${total} of ${allTotal} suits`;
+  }
+
+  const start = (state.suitGallery.page - 1) * perPage;
+  const pageSuits = state.suitGallery.filtered.slice(start, start + perPage);
+
+  const container = document.getElementById('suitGalleryResults');
+
+  if (!total) {
+    container.className = 'grid';
+    container.innerHTML = '<div class="loading">No suits match these filters.</div>';
+    renderPagination('suitGalleryPagination', 0, 1, () => {});
+    return;
+  }
+
+  container.className = 'grid';
+  container.innerHTML = pageSuits.map(suit => {
+    const thumbUrl = suitGalleryThumbUrl(suit);
+    const prog = suitProgress(suit);
+    const progressHtml = prog.total ? `
+          <div class="suit-progress ${prog.owned === prog.total ? "complete" : ""}">
+            <div class="suit-progress-bar"><i style="width:${(prog.pct * 100).toFixed(0)}%"></i></div>
+            <small><span>${prog.owned}/${prog.total} owned</span><span>${prog.owned === prog.total ? "✓ Complete" : (prog.total - prog.owned) + " missing"}</span></small>
+          </div>` : "";
+
+    return `
+      <article class="card">
+        <div class="card-img" data-open-suit="${esc(suit.suit_id)}">
+          <img
+            src="${esc(thumbUrl)}"
+            loading="lazy"
+            onerror="this.onerror=null;this.src='${PLACEHOLDER}'"
+            alt="${esc(suit.name)}"
+          >
+        </div>
+        <div class="card-body">
+          <div class="card-name">${esc(suit.name)}</div>
+          <div class="badges">
+            ${suit.variants && suit.variants.length ? `<span class="badge">${suit.variants.length} variants</span>` : ""}
+          </div>
+          ${progressHtml}
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  container.querySelectorAll('[data-open-suit]').forEach(el => {
+    el.addEventListener('click', () => {
+      const suitId = el.getAttribute('data-open-suit');
+      const suit = state.suitGallery.suits.find(
+        s => String(s.suit_id) === String(suitId)
+      );
+      if (!suit) return;
+      openSuitFromGallery(suit);
+    });
+  });
+
+  renderPagination(
+    'suitGalleryPagination',
+    pages,
+    state.suitGallery.page,
+    p => {
+      state.suitGallery.page = p;
+      renderSuitGallery();
+    }
+  );
+}
+
+function openSuitFromGallery(suit) {
+  const pieceImages = suitGalleryImageUrls(suit);
+  openSuitGalleryModal(suit, pieceImages);
+}
+
+function splitTaskFilenames(value) {
+  return String(value || "")
+    .split(/[,;\n]/)
+    .map(value => value.trim())
+    .filter(Boolean);
+}
+
+function parseNeededSections(value) {
+  const text = String(value || "").trim();
+
+  const suitsMatch = text.match(
+    /Suits:\s*(.*?)(?=\s+Items:|$)/is
+  );
+
+  const itemsMatch = text.match(
+    /Items:\s*(.*)$/is
+  );
+
+  return {
+    suits: parseNeededList(suitsMatch ? suitsMatch[1] : ""),
+    items: parseNeededList(itemsMatch ? itemsMatch[1] : "")
+  };
+}
+
+function parseNeededList(value) {
+  const text = String(value || "").trim();
+
+  if (!text) {
+    return [];
+  }
+
+  const entries = [];
+  let current = "";
+  let parenthesesDepth = 0;
+
+  for (const character of text) {
+    if (character === "(") {
+      parenthesesDepth++;
+      current += character;
+      continue;
+    }
+
+    if (character === ")") {
+      parenthesesDepth = Math.max(0, parenthesesDepth - 1);
+      current += character;
+      continue;
+    }
+
+    if (character === "," && parenthesesDepth === 0) {
+      if (current.trim()) {
+        entries.push(current.trim());
+      }
+
+      current = "";
+      continue;
+    }
+
+    current += character;
+  }
+
+  if (current.trim()) {
+    entries.push(current.trim());
+  }
+
+  return entries.map(entry => {
+    const match = entry.match(/^(.+?)\s*\(([^()]*)\)\s*$/);
+
+    return {
+      name: match ? match[1].trim() : entry.trim(),
+      source: match ? match[2].trim() : ""
+    };
+  });
+}
+
+const TASK_SUIT_IMAGE_BASE =
+  "https://cdn.jsdelivr.net/gh/V1si0n-LNpr3D1cf0r/mn-dump-tasksuits@main/";
+
+function taskSuitImageUrl(filename) {
+  const clean = String(filename || "").trim();
+
+  if (!clean) {
+    return PLACEHOLDER;
+  }
+
+  const withExtension = /\.png$/i.test(clean)
+    ? clean
+    : `${clean}.png`;
+
+  return TASK_SUIT_IMAGE_BASE +
+    withExtension
+      .split("/")
+      .map(part => encodeURIComponent(part))
+      .join("/");
+}
+
+const taskSuitState = {
+  rows: [],
+  filtered: [],
+  page: 1,
+  perPage: 20
+};
+
+async function loadTaskSuits() {
+  const container = document.getElementById("taskSuitResults");
+
+  try {
+    const rows = await fetchCSV(DATA.taskSuits);
+
+    taskSuitState.rows = rows
+      .map(row => ({
+        suit: val(row, "suit"),
+        needed: val(row, "needed"),
+        filenames: val(row, "filenames")
+      }))
+      .filter(row => row.suit);
+
+    taskSuitState.filtered = taskSuitState.rows.slice();
+
+    renderTaskSuits();
+  } catch (error) {
+    console.error("Task Suit load error:", error);
+
+    container.innerHTML = `
+      <div class="loading">
+        Could not load task suit data.
+      </div>
+    `;
+  }
+}
+
+function filterTaskSuits() {
+  const query = document
+    .getElementById("taskSuitSearch")
+    .value
+    .trim()
+    .toLowerCase();
+
+  taskSuitState.page = 1;
+
+  taskSuitState.filtered = taskSuitState.rows.filter(row => {
+    const searchableText = [
+      row.suit,
+      row.needed,
+      row.filenames
+    ]
+      .join(" ")
+      .toLowerCase();
+
+    return !query || searchableText.includes(query);
+  });
+
+  renderTaskSuits();
+}
+
+function renderTaskSuits() {
+  const container = document.getElementById("taskSuitResults");
+  const total = taskSuitState.filtered.length;
+
+  const pages = Math.max(
+    1,
+    Math.ceil(total / taskSuitState.perPage)
+  );
+
+  taskSuitState.page = Math.min(taskSuitState.page, pages);
+
+  const start =
+    (taskSuitState.page - 1) * taskSuitState.perPage;
+
+  const rows = taskSuitState.filtered.slice(
+    start,
+    start + taskSuitState.perPage
+  );
+
+  if (!rows.length) {
+    container.innerHTML = `
+      <div class="task-suit-empty">
+        No task suits found.
+      </div>
+    `;
+
+    renderPagination(
+      "taskSuitPagination",
+      0,
+      1,
+      () => {}
+    );
+
+    return;
+  }
+
+  container.innerHTML = rows.map((row, index) => {
+    const actualIndex = start + index;
+
+    return `
+      <article class="task-suit-card" data-task-index="${actualIndex}">
+        <button
+          class="task-suit-header"
+          type="button"
+          data-task-toggle
+          aria-expanded="false"
+        >
+          <span>${esc(row.suit)}</span>
+          <span class="task-suit-arrow">⌄</span>
+        </button>
+
+        <div class="task-suit-body">
+          <div class="loading">Loading requirements...</div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  container
+    .querySelectorAll("[data-task-toggle]")
+    .forEach(button => {
+      button.addEventListener("click", () => {
+        const card = button.closest("[data-task-index]");
+        const index = Number(card.dataset.taskIndex);
+
+        toggleTaskSuit(card, index);
+      });
+    });
+
+  renderPagination(
+    "taskSuitPagination",
+    pages,
+    taskSuitState.page,
+    page => {
+      taskSuitState.page = page;
+      renderTaskSuits();
+    }
+  );
+}
+
+function toggleTaskSuit(card, index) {
+  const isOpen = card.classList.toggle("open");
+  card.querySelector("[data-task-toggle]")?.setAttribute("aria-expanded", String(isOpen));
+
+  if (!isOpen) {
+    return;
+  }
+
+  const body = card.querySelector(".task-suit-body");
+
+  if (body.dataset.loaded) {
+    return;
+  }
+
+  body.dataset.loaded = "1";
+
+  const row = taskSuitState.filtered[index];
+
+  if (!row) {
+    body.innerHTML = `
+      <div class="task-suit-empty">
+        Task suit data is unavailable.
+      </div>
+    `;
+    return;
+  }
+
+  const sections = parseNeededSections(row.needed);
+  const filenames = splitTaskFilenames(row.filenames);
+
+  const allRequirements = [
+    ...sections.suits,
+    ...sections.items
+  ];
+
+  if (!allRequirements.length) {
+    body.innerHTML = `
+      <div class="task-suit-empty">
+        No requirements listed.
+      </div>
+    `;
+    return;
+  }
+
+  const suitCount = sections.suits.length;
+
+  const renderSection = (title, requirements, offset) => {
+    if (!requirements.length) {
+      return "";
+    }
+
+    return `
+      <div class="task-suit-section">
+        <h4>${esc(title)}</h4>
+
+        <div class="task-suit-items">
+          ${requirements.map((requirement, index) => {
+            const filename = filenames[offset + index] || "";
+            const imageUrl = taskSuitImageUrl(filename);
+
+            return `
+              <div class="task-suit-item">
+                <img
+                  src="${esc(imageUrl)}"
+                  alt="${esc(requirement.name)}"
+                  loading="lazy"
+                  data-task-image="${esc(imageUrl)}"
+                  onerror="this.onerror=null;this.src='${PLACEHOLDER}'"
+                >
+
+                <span class="task-suit-item-name">
+                  ${esc(requirement.name)}
+                </span>
+
+                <span class="task-suit-item-source">
+                  ${esc(requirement.source || "Source not listed")}
+                </span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  };
+
+  body.innerHTML =
+    renderSection("Suits", sections.suits, 0) +
+    renderSection("Items", sections.items, suitCount);
+
+  body
+    .querySelectorAll("[data-task-image]")
+    .forEach(image => {
+      image.addEventListener("click", () => {
+        openTaskSuitImage(
+          image.dataset.taskImage,
+          image.alt
+        );
+      });
+    });
+}
+
+document.getElementById('suitGallerySearch')?.addEventListener('input', filterSuitGallery);
+document.getElementById('suitGalleryCategory')?.addEventListener('change', filterSuitGallery);
+document.getElementById('suitGalleryObtain')?.addEventListener('change', filterSuitGallery);
+function eventTargetsImage(event) {
+  const target = event && event.target;
+  return !!(target && target.nodeType === 1 && typeof target.closest === "function" && target.closest("img"));
+}
+document.addEventListener("contextmenu", event => {
+  if (eventTargetsImage(event)) event.preventDefault();
+});
+document.addEventListener("dragstart", event => {
+  if (eventTargetsImage(event)) event.preventDefault();
+});
+document.addEventListener("selectstart", event => {
+  if (eventTargetsImage(event)) event.preventDefault();
+});
+
+
+async function boot() {
+  updateOwnedUI();
+  state.view = "cards";
+
+  const serverNamesPromise = loadServerNames();
+  const itemsPromise = loadItems();
+  const breakdownsPromise = loadBreakdowns();
+  const themesPromise = loadThemes();
+  const musicPromise = loadMusic();
+  const taskSuitsPromise = loadTaskSuits();
+
+  await Promise.allSettled([
+    serverNamesPromise,
+    itemsPromise,
+    breakdownsPromise,
+    themesPromise,
+    musicPromise,
+    taskSuitsPromise
+  ]);
+
+  updateOwnedUI();
+  refreshSuitGalleryProgress();
+
+  if (state.view === "closet") {
+    renderCloset();
+  }
+}
+
+boot();
+</script>
+<script>
+(function () {
+  const OK = ["lnOwned", "lnDark", "lnos.server", "lnos.lang2", "lang2", "server", "ctBest", "custom", "dedBest", "eqBest", "flowLevel", "glBest", "glLevel", "hubFav", "hubRecent", "hvBest", "m3Level", "mjZoom", "mmBest", "nikkidle:", "odBest", "optimize", "pzN", "roomFree", "roomLevel", "roomMode", "roomPz", "roomStars", "roomTheme", "rsStats", "sokoLevel", "stageCode", "stageType", "sudBest", "sudLevel", "sudSize", "twBest"];
+  const okKey = k => OK.some(p => k === p || k.startsWith(p));
+  const m = location.hash.match(/^#migrate=([A-Za-z0-9_\-]+)$/); if (!m) return;
+  history.replaceState(null, "", location.pathname + location.search);
+  async function unpack(t) {
+    const raw = t.replace(/-/g, "+").replace(/_/g, "/"), bin = atob(raw + "=".repeat((4 - raw.length % 4) % 4)), bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+    const txt = bytes[0] === 0x1f && bytes[1] === 0x8b ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text() : new TextDecoder().decode(bytes);
+    return JSON.parse(txt);
+  }
+  function box(html) {
+    const o = document.createElement("div");
+    o.style.cssText = "position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.45)";
+    o.innerHTML = '<div style="max-width:420px;background:var(--panel,#fff);color:var(--ink,#333);border:1px solid var(--line,#e6d5dc);border-radius:18px;padding:20px;text-align:center;font:15px/1.5 system-ui,sans-serif">' + html + "</div>";
+    document.body.appendChild(o); return o;
+  }
+  unpack(m[1]).then(obj => {
+    const data = {}; Object.keys((obj && obj.data) || {}).forEach(k => { const v = obj.data[k]; if (okKey(k) && typeof v === "string" && v.length < 1e6) data[k] = v; });
+    const n = Object.keys(data).length; if (!n) return;
+    const items = Object.keys(data).filter(k => k.startsWith("lnOwned:")).reduce((a, k) => { try { return a + JSON.parse(data[k]).length; } catch (e) { return a; } }, 0);
+    const o = box('<h3 style="margin:0 0 8px">Welcome to the new site!</h3><p>Import your saved data from the old address?<br><b>' + items + '</b> owned items and <b>' + n + '</b> saved entries (settings, game progress). Matching entries on this site will be replaced.</p><div style="display:grid;gap:8px;margin-top:12px"><button id="mgYes" style="min-height:44px;border-radius:999px;border:0;background:#df77a6;color:#fff;font-weight:700;cursor:pointer">Import my data</button><button id="mgNo" style="min-height:44px;border-radius:999px;border:1px solid #ddd;background:transparent;color:inherit;font-weight:700;cursor:pointer">Not now</button></div>');
+    o.querySelector("#mgNo").onclick = () => o.remove();
+    o.querySelector("#mgYes").onclick = () => { Object.keys(data).forEach(k => { try { localStorage.setItem(k, data[k]); } catch (e) {} }); location.reload(); };
+  }).catch(() => { const o = box('<p>Sorry, that transfer link could not be read. Use the backup file from the old page and <b>Import JSON</b> instead.</p><button id="mgOk" style="min-height:44px;padding:0 24px;border-radius:999px;border:1px solid #ddd;background:transparent;color:inherit;font-weight:700;cursor:pointer">OK</button>'); o.querySelector("#mgOk").onclick = () => o.remove(); });
+})();
+</script>
+</body>
+</html>
