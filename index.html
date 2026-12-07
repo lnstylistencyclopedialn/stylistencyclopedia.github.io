@@ -1022,7 +1022,7 @@ body.dark{--sc-good:#6cc59a;--sc-warn:#f0a26a}
   <div class="brand"><div class="brand-mark">✦</div><h1>Stylist Encyclopedia</h1><p>Love Nikki Wardrobe Organizer</p></div>
   <nav class="nav">
     <button class="active" data-view="home">⌂ Overview</button>
-<button data-view="encyclopedia">✦ Wardrobe</button>
+    <button data-view="encyclopedia">✦ Wardrobe</button>
     <button data-view="closet">♡ My Wardrobe</button>
     <button data-view="suitgallery">⚝ Suit Gallery</button>
     <button data-view="breakdown">◈ Suit Breakdowns</button>
@@ -1048,9 +1048,9 @@ body.dark{--sc-good:#6cc59a;--sc-warn:#f0a26a}
   <option value="nation-wasteland">Wasteland</option>
   <option value="nation-ruin">Ruin</option>
 </select>
-    <!--<button class="icon-btn" id="discordJumpBtn" title="Join the Discord community" aria-label="Join the Discord community">💬</button>
+    <!-- <button class="icon-btn" id="discordJumpBtn" title="Join the Discord community" aria-label="Join the Discord community">💬</button>
     <button class="icon-btn" id="supportJumpBtn" title="Support Stylist Encyclopedia" aria-label="Support Stylist Encyclopedia">♡</button>
-    <button class="icon-btn" id="langBtn" title="Tiếng Việt" aria-label="Tiếng Việt" style="font-size:12px;font-weight:700">VI</button>-->
+    <button class="icon-btn" id="langBtn" title="Tiếng Việt" aria-label="Tiếng Việt" style="font-size:12px;font-weight:700">VI</button> -->
     <button class="icon-btn" id="darkBtn" title="Dark mode">☾</button>
     <button class="icon-btn" id="infoBtn" title="About">ⓘ</button>
   </div>
@@ -1159,19 +1159,18 @@ body.dark{--sc-good:#6cc59a;--sc-warn:#f0a26a}
         <h3 class="community-heading">Love Nikki is more fun together~</h3>
         <p class="community-description">Want to talk about Love Nikki (events, upcoming stuff, etc.), ask questions about Stylist Encyclopedia, share suggestions, or report missing and incorrect information? Come join the Discord! It’s a place to connect with other players and help this little fan-made project grow. Whether you want to chat, share feedback, or simply look around, you’re welcome.</p>
         <div class="community-tags" aria-label="What you can do in the community">
-          <span class="community-tag">Love Nikki discussion</span>
-          <span class="community-tag">Site feedback &amp; bug reports</span>
-          <span class="community-tag">Suggestions &amp; ideas</span>
+          <span class="support-chip">Love Nikki discussion</span>
+          <span class="support-chip">Site feedback &amp; bug reports</span>
+          <span class="support-chip">Suggestions &amp; ideas</span>
         </div>
         <p class="community-note">You don’t need to donate or be an expert to join. Be kind to one another and follow the server rules so everyone can enjoy the community. 💗</p>
       </div>
       <div class="community-actions">
-        <div class="community-icon" aria-hidden="true">💬</div>
         <a class="community-btn"
-   href="https://discord.gg/wkRsQyKN7"
+   href="https://discord.gg/G6NhFWnP6C"
    target="_blank"
    rel="noopener noreferrer">
-   💬 Join our Discord (English) ↗
+    Join our Discord (English) ↗
 </a>
 
 <a class="community-btn"
@@ -1179,7 +1178,7 @@ body.dark{--sc-good:#6cc59a;--sc-warn:#f0a26a}
    target="_blank"
    rel="noopener noreferrer"
    style="margin-top:10px;">
-   💬 Tham gia Messenger (Tiếng Việt) ↗
+    Tham gia Messenger (Tiếng Việt) ↗
 </a>
         <small class="community-status">Free to join • Feedback is welcome • Lurkers are welcome too!</small>
       </div>
@@ -1197,7 +1196,6 @@ body.dark{--sc-good:#6cc59a;--sc-warn:#f0a26a}
         <p class="support-note">Stylist Encyclopedia will remain free to use. There's no pressure to donate, sharing the site, reporting errors, and using its tools are helpful too. Thank you for being here! 💗</p>
       </div>
       <div class="support-actions">
-        <div class="support-flower" aria-hidden="true">✿</div>
         <a class="support-btn is-disabled" id="supportPatreonLink" role="link" aria-disabled="true" tabindex="-1">Patreon page coming soon ♡</a>
         <small class="support-status" id="supportStatus">The support link will appear here once the page is ready.</small>
       </div>
@@ -1311,7 +1309,7 @@ body.dark{--sc-good:#6cc59a;--sc-warn:#f0a26a}
     <div id="craftResults" class="crafting-list"><div class="loading">Loading crafting data…</div></div>
     <div id="craftPagination" class="pagination"></div>
   </section>
-  
+
   <section class="view" id="view-tasksuits">
   <div class="hero">
     <div class="eyebrow">Upcoming content</div>
@@ -1342,64 +1340,92 @@ body.dark{--sc-good:#6cc59a;--sc-warn:#f0a26a}
     <div id="taskSuitPagination" class="pagination"></div>
   </div>
 </section>
-  
+
   <section class="view" id="view-suitgallery">
   <div class="hero">
     <div class="eyebrow">Suit gallery</div>
     <h2>Suit Gallery</h2>
     <p>Browse all suits with thumbnails, categories, and full‑size images.</p>
+    <div class="data-server"><span class="ds-label">Data from</span><span class="js-server-btns"></span><small class="js-server-note"></small></div>
   </div>
 
-  <div class="panel">
-    <div class="breakdown-toolbar" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-      <input
-        class="field suit-gallery-search"
-        id="suitGallerySearch"
-        placeholder="Search suit name, category, obtain..."
-        style="flex:1;min-width:200px;"
-      >
-      <select class="field" id="suitGalleryCategory">
-        <option value="">All Categories</option>
-        <option value="7">Festivals</option>
-        <option value="8">Troupe</option>
-        <option value="9">Four Seasons</option>
-        <option value="10">Stars</option>
-        <option value="11">Apple</option>
-        <option value="12">Lilith</option>
-        <option value="13">Cloud</option>
-        <option value="14">Pigeon</option>
-        <option value="15">North</option>
-        <option value="16">Wasteland</option>
-        <option value="17">Ruin Island</option>
-        <option value="18">Happiness</option>
-        <option value="19">Story Suits</option>
-        <option value="20">Treasured Memories</option>
-        <option value="21">Wonder Museum</option>
-        <option value="22">Fossil Hall</option>
-        <option value="23">Star Hall</option>
-        <option value="24">Imperial Garden</option>
-        <option value="25">Wu Elegance</option>
-        <option value="26">Treasure</option>
-        <option value="27">Classic</option>
-        <option value="28">Luxury</option>
-        <option value="29">Fairy Tale</option>
-        <option value="30">Gallery</option>
-        <option value="31">Secret Hall</option>
-        <option value="32">Yue Charm</option>
-        <option value="33">Chronicles of Time</option>
-      </select>
-      <select class="field" id="suitGalleryObtain">
-        <option value="">All obtain methods</option>
-      </select>
-      <select class="field" id="suitGalleryOwnership" aria-label="Filter by ownership" onchange="filterSuitGallery()">
-        <option value="">All suits</option><option value="complete">Completed</option><option value="incomplete">Not completed</option><option value="progress">In progress</option><option value="none">Not started</option>
-      </select>
-      <select class="field" id="suitGallerySort" aria-label="Sort suits" onchange="filterSuitGallery()">
-        <option value="default">Default order</option><option value="closest">Closest to completion</option><option value="progress">Most completed</option><option value="name">Name (A–Z)</option>
-      </select>
-    </div>
+<div class="panel">
+  <div class="breakdown-toolbar" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+    <input
+      class="field suit-gallery-search"
+      id="suitGallerySearch"
+      placeholder="Search suit name..."
+      style="flex:1;min-width:200px;"
+      oninput="filterSuitGallery()"
+    >
 
-    <div class="result-meta"><span id="suitGalleryCounter"></span></div>
+    <select
+      class="field"
+      id="suitGalleryCategory"
+      onchange="filterSuitGallery()"
+      style="min-width:180px;"
+    >
+      <option value="">All Categories</option>
+      <option value="7">Festivals</option>
+      <option value="8">Troupe</option>
+      <option value="9">Four Seasons</option>
+      <option value="10">Stars</option>
+      <option value="11">Apple</option>
+      <option value="12">Lilith</option>
+      <option value="13">Cloud</option>
+      <option value="14">Pigeon</option>
+      <option value="15">North</option>
+      <option value="16">Wasteland</option>
+      <option value="17">Ruin Island</option>
+      <option value="18">Happiness</option>
+      <option value="19">Story Suits</option>
+      <option value="20">Treasured Memories</option>
+      <option value="21">Wonder Museum</option>
+      <option value="22">Fossil Hall</option>
+      <option value="23">Star Hall</option>
+      <option value="24">Imperial Garden</option>
+      <option value="25">Wu Elegance</option>
+      <option value="26">Treasure</option>
+      <option value="27">Classic</option>
+      <option value="28">Luxury</option>
+      <option value="29">Fairy Tale</option>
+      <option value="30">Gallery</option>
+      <option value="31">Secret Hall</option>
+      <option value="32">Yue Charm</option>
+      <option value="33">Chronicles of Time</option>
+    </select>
+
+    <select
+      class="field"
+      id="suitGalleryOwnership"
+      onchange="filterSuitGallery()"
+      aria-label="Filter by collection progress"
+      style="min-width:170px;"
+    >
+      <option value="">All progress</option>
+      <option value="complete">Complete</option>
+      <option value="progress">In progress</option>
+      <option value="none">Not started</option>
+    </select>
+
+    <select
+      class="field"
+      id="suitGallerySort"
+      onchange="filterSuitGallery()"
+      aria-label="Sort suits"
+      style="min-width:190px;"
+    >
+      <option value="">Default order</option>
+      <option value="closest">Closest to completion</option>
+      <option value="mostowned">Most pieces owned</option>
+    </select>
+  </div>
+
+  <div
+    id="suitGalleryCounter"
+    style="font-size:12px;opacity:.75;margin-bottom:12px;"
+  >Showing 0 suits</div>
+
     <div id="suitGalleryResults" class="grid">
       <div class="loading">Loading suits...</div>
     </div>
@@ -1415,7 +1441,7 @@ body.dark{--sc-good:#6cc59a;--sc-warn:#f0a26a}
   </section>
 
   <section class="view" id="view-themes">
-    <div class="hero"><div class="eyebrow">Creative tool</div><h2>Theme Generator</h2><p>Choose a generator mode and style!</p></div>
+    <div class="hero"><div class="eyebrow">Stylings</div><h2>Theme Generator</h2><p>Choose a generator mode and style!</p></div>
     <div class="panel theme-layout">
   <div class="theme-controls">
     <div class="panel-title">
@@ -1455,29 +1481,29 @@ body.dark{--sc-good:#6cc59a;--sc-warn:#f0a26a}
   </div>
 </div>
   </section>
-<section class="view" id="view-music">
+
+  <section class="view" id="view-scorer">
+    <div class="hero"><div class="eyebrow">Scoring</div><h2>Outfit Scorer</h2><p>Pick a stage and see the best outfit from your wardrobe, with a score for every slot. Still work in progress so required items won't be suggested yet (plz wait until I find them all)! If you encounter any issues, please let me know! Join our Discord for support: https://discord.gg/G6NhFWnP6C (or tap the 💬 at the top left) and go to #🍭│manami-dark-web Thank you very much 😭!</p></div>
+    <div id="lnScorerHost"></div>
+  </section>
+
+  <section class="view" id="view-music">
     <div class="hero"><div class="eyebrow">Music reference</div><h2>Music</h2><p>Hear the music tracks from the game.</p></div>
-    <div class="filters" style="margin-bottom:12px;">
-      <input id="musicSearch" placeholder="Search music...">
-      <select id="musicFilter"><option value="">All Music Types</option></select>
-    </div>
     <div id="musicResults" class="stage-grid"><div class="loading">Loading music data…</div></div>
     <div id="musicPagination" class="pagination"></div>
   </section>
 
-<!--  <div class="footer">
+  <div class="footer">
     <div class="footer-promo-links">
       <a class="footer-community-link" href="#communityPanel" id="footerCommunityLink">💬 Join our Discord</a>
       <span aria-hidden="true" class="footer-promo-separator">|</span>
       <a class="footer-support-link" href="#supportPanel" id="footerSupportLink">♡ Support this project</a>
     </div>
-  -->
-    <div class="footer">
-    Fan-made Love Nikki tool • Not affiliated with the game publisher
-    </div>
+    <p class="footer-credit">Fan-made Love Nikki tool • Not affiliated with the game publisher</p>
   </div>
 </main>
 </div>
+<div class="mobile-sidebar-backdrop" id="mobileSidebarBackdrop" aria-hidden="true"></div>
 
 <div class="overlay" id="modalOverlay"><div class="modal" id="modal"></div></div>
 
@@ -2018,6 +2044,7 @@ function setView(name, skipSuitGalleryLoad = false){
   if(state.suitGallery.loaded && state.suitGallery.server === serverId) renderSuitGallery();
   else loadSuitGallery();
 }
+  if(name==="scorer"&&window.lnScorerShow)window.lnScorerShow();
 }
 
 (function setupSupportLinks(){
@@ -2094,6 +2121,7 @@ document.getElementById('quickStartGrid')?.addEventListener('click', (e) => {
   }
 
   const actionToView = {
+  scorer: 'scorer',
   encyclopedia: 'encyclopedia',
   closet: 'closet',
   stages: 'stages',
@@ -2555,6 +2583,7 @@ document.getElementById("removeFilteredEncyclopedia").onclick = () => {
 };
 document.getElementById("randomItem").onclick=()=>{if(state.items.length)openItem(state.items[Math.floor(Math.random()*state.items.length)])};
 document.getElementById("clearOwned").onclick=()=>{if(confirm("Clear your closet for the selected server only?")){state.owned.clear();saveOwned();renderItems();renderCloset()}};
+// Saving a backup that works on phones too: share sheet on mobile, a proper download elsewhere, and a copy-to-clipboard fallback.
 function backupToast(text) {
   let t = document.getElementById("backupToast");
   if (!t) { t = document.createElement("div"); t.id = "backupToast"; document.body.appendChild(t); }
@@ -2566,7 +2595,7 @@ function backupToast(text) {
     catch (e) { prompt("Copy this backup text and keep it somewhere safe:", text); }
   };
 }
-async function saveBackupFile(text) {
+async function saveBackupFile(text) {   // returns false only if the person closed the share sheet
   const name = "love-nikki-owned.json", blob = new Blob([text], { type: "application/json" });
   try {
     const file = new File([blob], name, { type: "application/json" });
@@ -2576,7 +2605,7 @@ async function saveBackupFile(text) {
   } catch (e) { if (e && e.name === "AbortError") return false; }
   const url = URL.createObjectURL(blob), a = document.createElement("a");
   a.href = url; a.download = name; a.style.display = "none"; document.body.appendChild(a); a.click();
-  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 4000);
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 4000);   // revoking straight away can cancel the download on Safari/Firefox
   backupToast(text); return true;
 }
 document.getElementById("exportBtn").onclick = async () => {
@@ -2609,85 +2638,7 @@ document.getElementById("exportBtn").onclick = async () => {
   const backup = {version:2, servers:servers, server:ownedServerId, owned:uniqueIds};
   if (await saveBackupFile(JSON.stringify(backup, null, 2))) markBackupDone();
 };
-window.lnDecodeWardrobe = function(input) {
-  const text = String(input == null ? "" : input).replace(/^\uFEFF/, "").trim();
-  if (!text) throw new Error("The selected file is empty.");
-
-  function decodeBase64Loose(str) {
-    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-    const out = []; let buf = 0, bits = 0;
-    for (let i = 0; i < str.length; i++) {
-      const c = str[i]; if (c === "=") continue;
-      const v = chars.indexOf(c); if (v < 0) continue;
-      buf = (buf << 6) | v; bits += 6;
-      if (bits >= 8) { bits -= 8; out.push((buf >> bits) & 255); buf &= (1 << bits) - 1; }
-    }
-    return out;
-  }
-  function rc4(keyStr, bytes) {
-    const S = []; let j = 0;
-    const key = Array.from(keyStr, c => c.charCodeAt(0));
-    for (let i = 0; i < 256; i++) S[i] = i;
-    for (let i = 0; i < 256; i++) { j = (j + S[i] + key[i % key.length]) % 256; [S[i], S[j]] = [S[j], S[i]]; }
-    const out = new Array(bytes.length); let i = 0; j = 0;
-    for (let n = 0; n < bytes.length; n++) {
-      i = (i + 1) % 256; j = (j + S[i]) % 256; [S[i], S[j]] = [S[j], S[i]];
-      out[n] = bytes[n] ^ S[(S[i] + S[j]) % 256];
-    }
-    return out;
-  }
-  function decodeClothesDate(value) {
-    const bytes = rc4("ELPSsYasdaKONGROO", decodeBase64Loose(value));
-    let decoded = "";
-    for (let i = 0; i < bytes.length; i += 8192) decoded += String.fromCharCode.apply(null, bytes.slice(i, i + 8192));
-    const ids = [], seen = new Set(), re = /\[([^\[\]]*)\]/g; let m;
-    while ((m = re.exec(decoded)) !== null) {
-      const id = m[1].trim().replace(/\.0+$/, "");
-      if (/^\d+$/.test(id) && id !== "0" && !seen.has(id)) { seen.add(id); ids.push(id); }
-    }
-    return ids;
-  }
-  function looksTyped(value) {
-    const lines = value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
-    if (!lines.length) return false;
-    const valid = lines.filter(x => /^[a-zA-Z]\d+$/.test(x)).length;
-    return valid / lines.length > 0.6;
-  }
-  function parseTyped(value) {
-    const ids = [];
-    value.split(/\r?\n/).forEach(raw => {
-      const entry = raw.trim(); if (!entry) return;
-      const low = entry.toLowerCase();
-      let cat = 0, off = parseInt(entry.slice(1), 10);
-      if (isNaN(off) || !/^\s*-?\d+\s*$/.test(entry.slice(1))) return;
-      if (low.indexOf("c991327") >= 0) { cat = 80000; off = 1327; }
-      else if (low.indexOf("s993221") >= 0) { cat = 80000; off = 3221; }
-      else if (low.indexOf("t99961") >= 0) { cat = 30000; off = 961; }
-      else if (low.indexOf("o2599") >= 0 || low.indexOf("o5735") >= 0) cat = 80000;
-      else {
-        const c = low[0];
-        if (c === "h") cat = 10000; else if (c === "d") cat = 20000; else if (c === "c") cat = 30000;
-        else if (c === "t") cat = 40000; else if (c === "b") cat = 50000; else if (c === "o") cat = 60000;
-        else if (c === "s") cat = 70000; else if (c === "m") cat = 90000; else if (c === "r") cat = 880000;
-        else if (c === "a") { if (off < 10000) cat = 80000; else { cat = 180000; off = parseInt(entry.slice(2), 10); } }
-      }
-      if (cat) ids.push(String(cat + off));
-    });
-    return ids;
-  }
-
-  if (/^[\[{]/.test(text)) {
-    const data = JSON.parse(text);
-    const list = Array.isArray(data) ? data : (Array.isArray(data?.owned) ? data.owned : null);
-    if (list) return list.map(String);
-    throw new Error("JSON backup format is not a supported owned-item list.");
-  }
-  const ids = looksTyped(text) ? parseTyped(text) : decodeClothesDate(text);
-  if (!ids.length) throw new Error("No item IDs were found. The file may not be a supported clothes_date export.");
-  return ids;
-};
-
-document.getElementById("pasteBtn").onclick = () => {
+document.getElementById("pasteBtn").onclick = () => {   // restore from copied backup text
   const t = prompt("Paste your backup text here:"); if (!t) return;
   document.getElementById("fileInput").onchange({ target: { files: [new File([t], "pasted.json")] } });
 };
@@ -2736,9 +2687,8 @@ document.getElementById("fileInput").onchange=async e=>{
       renderCloset();
       alert("Imported "+ids.length+" items for "+(((window.LN_SERVERS||[]).find(s=>s.id===ownedServerId)||{}).label||"")+".");
     }
-  }catch(err){
-    console.error("Wardrobe import failed:", err);
-    alert("That wardrobe file could not be read.\n\nReason: " + (err && err.message ? err.message : String(err)));
+  }catch{
+    alert("That wardrobe file could not be read.");
   }
   e.target.value="";
 };
@@ -2764,12 +2714,14 @@ function renderServerBtns(){
   });
 }
 function setServerNote(t){ document.querySelectorAll(".js-server-note").forEach(n => { n.textContent = t || ""; }); }
-function setWardrobeServer(id){
+function setWardrobeServer(id, fromScorer){
   try{ localStorage.setItem("lnos.server", JSON.stringify(id)); }catch(e){}
   renderServerBtns();
   loadItems();
   loadSuitGallery();
+  if(!fromScorer && window.lnScorerSetServer) window.lnScorerSetServer(id);
 }
+window.lnSiteSetServer = id => { if(id !== itemsServerId) setWardrobeServer(id, true); };
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest(".js-server-btns [data-sid]");
   if(b && b.dataset.sid !== itemsServerId) setWardrobeServer(b.dataset.sid);
@@ -4344,8 +4296,6 @@ function toggleTaskSuit(card, index) {
 }
 
 document.getElementById('suitGallerySearch')?.addEventListener('input', filterSuitGallery);
-document.getElementById('suitGalleryCategory')?.addEventListener('change', filterSuitGallery);
-document.getElementById('suitGalleryObtain')?.addEventListener('change', filterSuitGallery);
 function eventTargetsImage(event) {
   const target = event && event.target;
   return !!(target && target.nodeType === 1 && typeof target.closest === "function" && target.closest("img"));
