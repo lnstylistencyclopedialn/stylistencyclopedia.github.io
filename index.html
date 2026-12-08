@@ -1571,7 +1571,6 @@ const DATA = {
   chapters: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQfXbX-O6q1yIBOGr-Jd9yx6mvu5oRGekCKajNqlGROaLDFxC7RlOLkTvAUiYdPpMlDO65-v7jKpnNf/pub?gid=563709766&single=true&output=csv",
   breakdowns: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQfXbX-O6q1yIBOGr-Jd9yx6mvu5oRGekCKajNqlGROaLDFxC7RlOLkTvAUiYdPpMlDO65-v7jKpnNf/pub?gid=333774526&single=true&output=csv",
   themes: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQfXbX-O6q1yIBOGr-Jd9yx6mvu5oRGekCKajNqlGROaLDFxC7RlOLkTvAUiYdPpMlDO65-v7jKpnNf/pub?gid=1701381424&single=true&output=csv",
-  serverNames: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQfXbX-O6q1yIBOGr-Jd9yx6mvu5oRGekCKajNqlGROaLDFxC7RlOLkTvAUiYdPpMlDO65-v7jKpnNf/pub?gid=1044161109&single=true&output=csv",
   music: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQfXbX-O6q1yIBOGr-Jd9yx6mvu5oRGekCKajNqlGROaLDFxC7RlOLkTvAUiYdPpMlDO65-v7jKpnNf/pub?gid=210977537&single=true&output=csv",
   taskSuits:  "https://docs.google.com/spreadsheets/d/e/2PACX-1vQfXbX-O6q1yIBOGr-Jd9yx6mvu5oRGekCKajNqlGROaLDFxC7RlOLkTvAUiYdPpMlDO65-v7jKpnNf/pub?gid=1505720108&single=true&output=csv"
 };
@@ -1581,14 +1580,7 @@ const PLACEHOLDER = "https://placehold.co/400x400/fff8fb/d57ca2?text=No+Image";
 function getBestId(item) {
     if (!item) return "";
     let id = val(item, "id", "internal_id");
-    if (!id || String(id).startsWith("item_")) {
-        const name = val(item, "name").toLowerCase();
-        const serverMatch = serverMap[name];
-        if (serverMatch && val(serverMatch, "id", "internal_id")) {
-            id = val(serverMatch, "id", "internal_id");
-        }
-    }
-    return id;
+    return id && !String(id).startsWith("item_") ? id : "";
 }
 
 function getIconId(item) {
@@ -1609,12 +1601,7 @@ function getIconId(item) {
         return legacyId;
     }
 
-    const name = val(item, "name").toLowerCase();
-    const serverMatch = serverMap[name];
-
-    return serverMatch
-        ? val(serverMatch, "internal_id", "id")
-        : "";
+    return "";
 }
 
 const NATION_THEME_KEY = 'ln_nation_theme';
@@ -1818,7 +1805,6 @@ const state = {
   items:[],filtered:[],owned:new Set(readOwned(wardrobeServerId())),
   itemMode: "cards",
   view: "home",
-  serverNames:[],
   itemPage:1,itemPerPage:48, ownedFilter:"all",
   crafting:[],craftFiltered:[],craftPage:1,
   stages:[],stageFiltered:[],stagePage:1,
@@ -1832,33 +1818,6 @@ const state = {
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const val = (o,...keys) => { for(const k of keys){ if(o[k]!==undefined && o[k]!==null && String(o[k]).trim()!=="") return String(o[k]).trim(); } return ""; };
 const formatBool = v => { const s = String(v||"").trim().toLowerCase(); return ["true","yes","1"].includes(s)?"Yes":["false","no","0"].includes(s)?"No":v; };
-
-let serverMap = {};
-
-async function loadServerNames() {
-  try {
-    if (!DATA.serverNames) return;
-
-    const rows = await fetchCSV(DATA.serverNames);
-    state.serverNames = rows;
-
-    serverMap = {};
-
-    rows.forEach(row => {
-      const id = val(row, "internal_id", "id");
-      const name = val(row, "en name", "name")
-        .toLowerCase()
-        .trim();
-
-      if (id) serverMap[id] = row;
-      if (name) serverMap[name] = row;
-    });
-
-  } catch (e) {
-    state.serverNames = [];
-    serverMap = {};
-  }
-}
 
 function parseCSV(text){
   const rows=[];let row=[],cell="",quoted=false;
@@ -2048,7 +2007,9 @@ function updateOwnedUI() {
 function setView(name, skipSuitGalleryLoad = false){
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
   document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
-  state.view=name;window.scrollTo({top:0,behavior:"smooth"});
+  state.view=name;
+  try { localStorage.setItem("seLastView", name); } catch (e) {}
+  window.scrollTo({top:0,behavior:"smooth"});
   closeMobileSidebar();
   if(name==="closet")renderCloset();
   if(name==="suitgallery" && !skipSuitGalleryLoad){
@@ -2468,20 +2429,6 @@ function openItem(item){
   const img=IMAGE.card(item),owned=isOwned(item);
   const tag=(x)=>x?`<span class="badge" style="${getBadgeStyle(x)}">${esc(x)}</span>`:"";
 
-  let serverHTML = "";
-  const itemNameKey = val(item, "name").toLowerCase();
-const itemIdKey = val(item, "scorer_id", "internal_id");
-const serverMatch = serverMap[itemNameKey] || (itemIdKey ? serverMap[itemIdKey] : null);
-
-  if (serverMatch) {
-      const servers = ["FR Name", "CN Name", "TW Name", "JP Name", "VN Name", "KR Name", "IN Name", "TH Name", "SEA Name"];
-      const serverTags = servers.map(k => serverMatch[k.toLowerCase()] ? `<div class="info"><b>${k.replace(' Name','')}</b>${esc(serverMatch[k.toLowerCase()])}</div>` : "").filter(Boolean).join("");
-      if (serverTags) {
-          serverHTML = `<h4 style="margin: 22px 0 8px; color: #6d5060; font-size: 16px; border-bottom: 1px solid var(--line); padding-bottom: 6px;">Name by Server</h4>
-                        <div class="info-grid" style="grid-template-columns: repeat(3, minmax(0,1fr))">${serverTags}</div>`;
-      }
-  }
-
   document.getElementById("modal").innerHTML=`<div class="modal-head"><h3>${esc(itemDisplayName)}</h3><button class="close" onclick="closeModal()" aria-label="Close item details">×</button></div>
   <div class="detail"><div class="detail-img"><img src="${esc(img)}" onerror="this.onerror=null;this.src='${PLACEHOLDER}'"></div>
   <div><div class="badges"><span class="badge">${esc(itemDisplayType(item))}</span><span class="badge">${esc(item.rarity||0)}♥</span></div>
@@ -2498,7 +2445,6 @@ const serverMatch = serverMap[itemNameKey] || (itemIdKey ? serverMap[itemIdKey] 
   <div class="info-grid">
   ${[["Type",val(item,"type")],["Sub Type",val(item,"subtype")],["Category / Nation",val(item,"category")],["Suit",val(item,"suit")],["Main Color",val(item,"maincolor","main color")],["Other Color",val(item,"othercolor","other color")],["Tertiary",val(item,"tertiary")],["Tag 1",tag(val(item,"tag1"))],["Tag 2",tag(val(item,"tag2"))],["Pose",formatBool(val(item,"pose"))],["Animated",formatBool(val(item,"animated"))],["In Suit",formatBool(val(item,"inasuit","in a suit"))]].filter(x=>x[1] && x[1]!=="-" && x[1]!=="").map(x=>`<div class="info"><b>${esc(x[0])}</b>${x[0].includes("Tag")?x[1]:esc(x[1])}</div>`).join("")}</div>
   ${stats.length?`<div class="score-grid">${stats.map(k=>`<div class="score"><b>${esc(item[k])}</b><span>${esc(k)}</span></div>`).join("")}</div>`:""}
-  ${serverHTML}
   </div></div>`;
   document.getElementById("modalOwn").onclick=()=>{toggleOwned(item);openItem(item)};
 
@@ -4324,9 +4270,16 @@ document.addEventListener("selectstart", event => {
 
 async function boot() {
   updateOwnedUI();
-  state.view = "cards";
+  
+  let savedView = "home";
+  try {
+    const candidate = localStorage.getItem("seLastView");
+    if (candidate && document.getElementById("view-" + candidate)) {
+      savedView = candidate;
+    }
+  } catch (e) {}
+  setView(savedView);
 
-  const serverNamesPromise = loadServerNames();
   const itemsPromise = loadItems();
   const breakdownsPromise = loadBreakdowns();
   const themesPromise = loadThemes();
@@ -4334,7 +4287,6 @@ async function boot() {
   const taskSuitsPromise = loadTaskSuits();
 
   await Promise.allSettled([
-    serverNamesPromise,
     itemsPromise,
     breakdownsPromise,
     themesPromise,
